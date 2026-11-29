@@ -1,0 +1,334 @@
+const $ = id => document.getElementById(id);
+    const loginPanel = $("loginPanel");
+    const adminPanel = $("adminPanel");
+    const configNotice = $("configNotice");
+    let supabaseClient = null;
+    let previewUrl = null;
+    let categories = Array.from($("category").options, option => ({
+      id: option.value,
+      name_mk: option.textContent,
+      sort_order: 0
+    }));
+
+    function showMessage(element, message, type = "") {
+      element.textContent = message;
+      element.className = `notice${type ? ` ${type}` : ""}`;
+      element.hidden = !message;
+    }
+
+    async function loadCategories() {
+      const { data, error } = await supabaseClient
+        .from("categories")
+        .select("id, name_mk, name_en, name_sq, icon, color, sort_order")
+        .order("sort_order", { ascending: true })
+        .order("id", { ascending: true });
+      if (error) throw error;
+
+      categories = data;
+      const select = $("category");
+      const selectedId = select.value;
+      select.replaceChildren(...categories.map(category => {
+        const option = document.createElement("option");
+        option.value = category.id;
+        option.textContent = category.name_mk;
+        return option;
+      }));
+      if (categories.some(category => category.id === selectedId)) select.value = selectedId;
+    }
+
+    async function loadProducts() {
+      showMessage($("listMessage"), "");
+      const { data, error } = await supabaseClient
+        .from("products")
+        .select("id, category, name_mk, description_mk, image_path, sort_order, legacy_key, is_active")
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+
+      const list = $("productList");
+      list.replaceChildren();
+      if (!data.length) {
+        const empty = document.createElement("p");
+        empty.className = "hint";
+        empty.textContent = "Сè уште нема производи додадени преку админот.";
+        list.append(empty);
+        return;
+      }
+
+      const categoryLabels = new Map(categories.map(category => [category.id, category.name_mk]));
+      for (const product of data) {
+        const row = document.createElement("article");
+        row.className = "item";
+        if (product.image_path) {
+          const image = document.createElement("img");
+          image.alt = "";
+          image.src = supabaseClient.storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl;
+          row.append(image);
+        } else {
+          const spacer = document.createElement("span");
+          row.append(spacer);
+        }
+
+        const info = document.createElement("div");
+        const title = document.createElement("p");
+        title.className = "item-title";
+        title.textContent = product.name_mk;
+        const description = document.createElement("p");
+        description.className = "item-info";
+        description.textContent = `${categoryLabels.get(product.category) || product.category} · ${product.description_mk}`;
+        info.append(title, description);
+        row.append(info);
+
+        const remove = document.createElement("button");
+        remove.className = "delete";
+        remove.type = "button";
+        if (product.legacy_key) {
+          remove.textContent = product.is_active ? "Сокриј" : "Прикажи";
+          remove.addEventListener("click", () => toggleLegacyProduct(product, remove));
+        } else {
+          remove.textContent = "Избриши";
+          remove.addEventListener("click", () => deleteProduct(product, remove));
+        }
+        row.append(remove);
+        list.append(row);
+      }
+    }
+
+    async function toggleLegacyProduct(product, button) {
+      button.disabled = true;
+      try {
+        const { error } = await supabaseClient
+          .from("products")
+          .update({ is_active: !product.is_active })
+          .eq("id", product.id);
+        if (error) throw error;
+        await loadProducts();
+      } catch (error) {
+        showMessage($("listMessage"), error.message || String(error), "error");
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function deleteProduct(product, button) {
+      if (!window.confirm(`Да се избрише „${product.name_mk}“?`)) return;
+      button.disabled = true;
+      try {
+        const { error } = await supabaseClient.from("products").delete().eq("id", product.id);
+        if (error) throw error;
+
+        if (product.image_path) {
+          const { error: storageError } = await supabaseClient.storage
+            .from("product-images")
+            .remove([product.image_path]);
+          if (storageError) {
+            await loadProducts();
+            throw new Error(`Производот е избришан, но фотографијата не можеше да се избрише: ${storageError.message}`);
+          }
+        }
+        await loadProducts();
+      } catch (error) {
+        showMessage($("listMessage"), error.message || String(error), "error");
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function openAdmin() {
+      const { data, error } = await supabaseClient.rpc("is_site_admin");
+      if (error) throw error;
+      if (!data) {
+        await supabaseClient.auth.signOut();
+        loginPanel.hidden = false;
+        adminPanel.hidden = true;
+        showMessage($("loginMessage"), "Овој корисник нема администраторски пристап.", "error");
+        return;
+      }
+
+      loginPanel.hidden = true;
+      adminPanel.hidden = false;
+      try {
+        await loadCategories();
+      } catch (error) {
+        showMessage($("categoryMessage"), `За да управуваш со категории, изврши ја ажурираната supabase-setup.sql: ${error.message || String(error)}`, "error");
+      }
+      try {
+        await loadProducts();
+      } catch (error) {
+        showMessage($("listMessage"), error.message || String(error), "error");
+      }
+    }
+
+    $("loginForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector('button[type="submit"]');
+      button.disabled = true;
+      showMessage($("loginMessage"), "");
+      try {
+        const formData = new FormData(event.currentTarget);
+        const { error } = await supabaseClient.auth.signInWithPassword({
+          email: formData.get("email"),
+          password: formData.get("password")
+        });
+        if (error) throw error;
+        await openAdmin();
+      } catch (error) {
+        showMessage($("loginMessage"), error.message || String(error), "error");
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    $("signOutButton").addEventListener("click", async () => {
+      try {
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) throw error;
+        adminPanel.hidden = true;
+        loginPanel.hidden = false;
+      } catch (error) {
+        showMessage($("formMessage"), error.message || String(error), "error");
+      }
+    });
+
+    $("refreshButton").addEventListener("click", async () => {
+      try {
+        await loadProducts();
+      } catch (error) {
+        showMessage($("listMessage"), error.message || String(error), "error");
+      }
+    });
+
+    $("categoryForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector('button[type="submit"]');
+      const formData = new FormData(form);
+      button.disabled = true;
+      showMessage($("categoryMessage"), "");
+
+      try {
+        const category = {
+          id: String(formData.get("id")).trim().toLowerCase(),
+          name_mk: String(formData.get("name_mk")).trim(),
+          name_en: String(formData.get("name_en")).trim(),
+          name_sq: String(formData.get("name_sq")).trim(),
+          icon: String(formData.get("icon")).trim() || "📦",
+          color: String(formData.get("color")),
+          sort_order: Math.max(0, ...categories.map(item => Number(item.sort_order) || 0)) + 10
+        };
+        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(category.id)) {
+          throw new Error("Клучот треба да содржи мали латински букви, бројки и цртички.");
+        }
+        if (!category.name_mk || !category.name_en || !category.name_sq) {
+          throw new Error("Внеси име за категоријата на сите три јазици.");
+        }
+
+        const { error } = await supabaseClient.from("categories").insert(category);
+        if (error) throw error;
+
+        form.reset();
+        await loadCategories();
+        showMessage($("categoryMessage"), "Категоријата е зачувана и додадена во филтрите.", "success");
+      } catch (error) {
+        showMessage($("categoryMessage"), error.message || String(error), "error");
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    $("image").addEventListener("change", event => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      const file = event.currentTarget.files[0];
+      const preview = $("imagePreview");
+      if (!file) {
+        preview.hidden = true;
+        preview.removeAttribute("src");
+        previewUrl = null;
+        return;
+      }
+      previewUrl = URL.createObjectURL(file);
+      preview.src = previewUrl;
+      preview.hidden = false;
+    });
+
+    $("productForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = $("saveButton");
+      button.disabled = true;
+      showMessage($("formMessage"), "");
+      let uploadedPath = null;
+      try {
+        const form = event.currentTarget;
+        const formData = new FormData(form);
+        const image = formData.get("image");
+        if (image.size > 10 * 1024 * 1024) throw new Error("Фотографијата мора да биде помала од 10 MB.");
+
+        if (image.size > 0) {
+          const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
+          if (!allowedTypes.includes(image.type)) throw new Error("Избери JPEG, PNG, WebP, GIF или AVIF фотографија.");
+          const extension = image.name.includes(".") ? image.name.split(".").pop().toLowerCase() : "img";
+          const safeExtension = /^[a-z0-9]+$/.test(extension) ? extension : "img";
+          const imagePath = `${crypto.randomUUID()}.${safeExtension}`;
+          const { error: uploadError } = await supabaseClient.storage
+            .from("product-images")
+            .upload(imagePath, image, { contentType: image.type, upsert: false });
+          if (uploadError) throw uploadError;
+          uploadedPath = imagePath;
+        }
+
+        const { error } = await supabaseClient.from("products").insert({
+          category: formData.get("category"),
+          name_mk: formData.get("name_mk").trim(),
+          name_en: formData.get("name_en").trim(),
+          name_sq: formData.get("name_sq").trim(),
+          description_mk: formData.get("description_mk").trim(),
+          description_en: formData.get("description_en").trim(),
+          description_sq: formData.get("description_sq").trim(),
+          image_path: uploadedPath,
+          label: formData.get("label").trim() || null,
+          sort_order: Number(formData.get("sort_order")) || 0
+        });
+        if (error) throw error;
+
+        form.reset();
+        $("imagePreview").hidden = true;
+        $("imagePreview").removeAttribute("src");
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+        showMessage($("formMessage"), "Производот е зачуван и додаден во каталогот.", "success");
+        await loadProducts();
+      } catch (error) {
+        let message = error.message || String(error);
+        if (uploadedPath) {
+          const { error: cleanupError } = await supabaseClient.storage
+            .from("product-images")
+            .remove([uploadedPath]);
+          if (cleanupError) message += ` Неуспешно чистење на прикачената слика: ${cleanupError.message}`;
+        }
+        showMessage($("formMessage"), message, "error");
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    async function init() {
+      try {
+        supabaseClient = window.createFormifySupabaseClient();
+        if (!supabaseClient) {
+          loginPanel.hidden = true;
+          configNotice.hidden = false;
+          configNotice.textContent = "Supabase сè уште не е поврзан. Внеси Project URL и anon/public key во supabase-config.js, па отвори ја повторно страницата.";
+          return;
+        }
+
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (error) throw error;
+        if (data.session) await openAdmin();
+        else loginPanel.hidden = false;
+      } catch (error) {
+        configNotice.hidden = false;
+        configNotice.textContent = `Неуспешно иницијализирање на admin страната: ${error.message || String(error)}`;
+      }
+    }
+
+    init();

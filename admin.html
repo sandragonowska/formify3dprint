@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self' data: https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="theme-color" content="#0c0c11">
+  <title>Admin — Formify 3D</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <div class="brand">FORMIFY<b>3D</b> <span>ADMIN</span></div>
+      <a class="back" href="index.html">← Назад во каталогот</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Управување со производи</h1>
+    <p class="intro">Додај производ и фотографија. Промените ќе се појават во каталогот во реално време.</p>
+
+    <section class="panel notice error" id="configNotice" hidden></section>
+    <section class="panel" id="loginPanel" hidden>
+      <h2>Администраторска најава</h2>
+      <form id="loginForm">
+        <div class="grid">
+          <div class="field full">
+            <label for="email">Е-пошта</label>
+            <input id="email" name="email" type="email" autocomplete="username" required>
+          </div>
+          <div class="field full">
+            <label for="password">Лозинка</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+        </div>
+        <div class="actions"><button class="btn" type="submit">Најави се</button></div>
+        <p class="notice" id="loginMessage" role="status" hidden></p>
+      </form>
+    </section>
+
+    <section id="adminPanel" hidden>
+      <div class="panel">
+        <div class="list-head">
+          <h2>Додај производ</h2>
+          <button class="btn secondary" id="signOutButton" type="button">Одјави се</button>
+        </div>
+        <form id="productForm">
+          <div class="grid">
+            <div class="field">
+              <label for="category">Категорија</label>
+              <select id="category" name="category" required>
+                <option value="holiday">Новогодишни украси</option>
+                <option value="gifts">Персонализирани подароци</option>
+                <option value="fidget">Fidget Toys</option>
+                <option value="home">Дом и декорација</option>
+                <option value="pets">Pets & Accessories</option>
+                <option value="kids">Деца и играчки</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="label">Ознака на картичката (незадолжително)</label>
+              <input id="label" name="label" maxlength="32" placeholder="NEW">
+            </div>
+            <div class="field">
+              <label for="name_mk">Име — македонски</label>
+              <input id="name_mk" name="name_mk" required maxlength="120">
+            </div>
+            <div class="field">
+              <label for="name_en">Име — англиски</label>
+              <input id="name_en" name="name_en" required maxlength="120">
+            </div>
+            <div class="field full">
+              <label for="name_sq">Име — албански</label>
+              <input id="name_sq" name="name_sq" required maxlength="120">
+            </div>
+            <div class="field">
+              <label for="description_mk">Опис — македонски</label>
+              <textarea id="description_mk" name="description_mk" maxlength="1200"></textarea>
+            </div>
+            <div class="field">
+              <label for="description_en">Опис — англиски</label>
+              <textarea id="description_en" name="description_en" maxlength="1200"></textarea>
+            </div>
+            <div class="field full">
+              <label for="description_sq">Опис — албански</label>
+              <textarea id="description_sq" name="description_sq" maxlength="1200"></textarea>
+            </div>
+            <div class="field">
+              <label for="image">Јавна фотографија на производ (JPEG, PNG, WebP, GIF или AVIF; до 10 MB)</label>
+              <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif">
+            </div>
+            <div class="field">
+              <label for="sort_order">Редослед (помал број = повисоко)</label>
+              <input id="sort_order" name="sort_order" type="number" value="0" min="0" step="1">
+            </div>
+            <div class="field full">
+              <img class="preview" id="imagePreview" alt="Преглед на избраната фотографија" hidden>
+            </div>
+          </div>
+          <div class="actions"><button class="btn" id="saveButton" type="submit">Зачувај производ</button></div>
+          <p class="notice" id="formMessage" role="status" hidden></p>
+        </form>
+      </div>
+
+      <section class="panel">
+        <h2>Додај нова категорија</h2>
+        <p class="hint">Внеси име на категоријата на трите јазици. Новата категорија ќе се појави во филтрите и формата за производ.</p>
+        <form id="categoryForm">
+          <div class="grid">
+            <div class="field">
+              <label for="categoryId">Клуч на категоријата (латиница)</label>
+              <input id="categoryId" name="id" required maxlength="40" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="na-primer-dekor">
+            </div>
+            <div class="field">
+              <label for="categoryIcon">Икона (emoji)</label>
+              <input id="categoryIcon" name="icon" maxlength="8" value="📦">
+            </div>
+            <div class="field">
+              <label for="categoryNameMk">Име — македонски</label>
+              <input id="categoryNameMk" name="name_mk" required maxlength="80">
+            </div>
+            <div class="field">
+              <label for="categoryNameEn">Име — англиски</label>
+              <input id="categoryNameEn" name="name_en" required maxlength="80">
+            </div>
+            <div class="field">
+              <label for="categoryNameSq">Име — албански</label>
+              <input id="categoryNameSq" name="name_sq" required maxlength="80">
+            </div>
+            <div class="field">
+              <label for="categoryColor">Боја</label>
+              <input id="categoryColor" name="color" type="color" value="#4d3b77" required>
+            </div>
+          </div>
+          <div class="actions"><button class="btn" type="submit">Зачувај категорија</button></div>
+          <p class="notice" id="categoryMessage" role="status" hidden></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="list-head">
+          <h2>Производи во Supabase</h2>
+          <button class="btn secondary" id="refreshButton" type="button">Освежи листа</button>
+        </div>
+        <p class="hint">Мигрираните производи се кријат/прикажуваат; производите додадени преку админот може да се избришат.</p>
+        <div class="list" id="productList"></div>
+        <p class="notice" id="listMessage" role="status" hidden></p>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha256-iBavBNmRXbuhiC1vhPC0AtxAJoBjpj2cZtJPUvNxwmM=" crossorigin="anonymous"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin-app.js"></script>
+</body>
+</html>
