@@ -62,7 +62,7 @@ const $ = id => document.getElementById(id);
         if (product.image_path) {
           const image = document.createElement("img");
           image.alt = "";
-          image.src = supabaseClient.storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl;
+          image.src = window.getFormifyProductImageUrl(supabaseClient, product.image_path);
           row.append(image);
         } else {
           const spacer = document.createElement("span");
@@ -114,13 +114,14 @@ const $ = id => document.getElementById(id);
       if (!window.confirm(`Да се избрише „${product.name_mk}“?`)) return;
       button.disabled = true;
       try {
+        const imagePath = window.getFormifyProductImageStoragePath(product.image_path);
         const { error } = await supabaseClient.from("products").delete().eq("id", product.id);
         if (error) throw error;
 
-        if (product.image_path) {
+        if (imagePath) {
           const { error: storageError } = await supabaseClient.storage
             .from("product-images")
-            .remove([product.image_path]);
+            .remove([imagePath]);
           if (storageError) {
             await loadProducts();
             throw new Error(`Производот е избришан, но фотографијата не можеше да се избрише: ${storageError.message}`);

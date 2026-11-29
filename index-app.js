@@ -36,6 +36,7 @@ const T = {
     search: "Пребарај производ...",
     all: "Сите",
     catalogError: "Не можевме да ги вчитаме новите производи од серверот:",
+    catalogLoading: "Се вчитуваат производите...",
     footerDesc: "Персонализирани 3D производи и подароци, изработени по нарачка.",
     copy: "© 2026 Formify 3D. Сите права се задржани.",
     lblColor: "Боја",
@@ -84,6 +85,7 @@ const T = {
     search: "Search products...",
     all: "All",
     catalogError: "Could not load new products from the server:",
+    catalogLoading: "Loading products...",
     footerDesc: "Personalized 3D products and gifts, made to order.",
     copy: "© 2026 Formify 3D. All rights reserved.",
     lblColor: "Color",
@@ -132,6 +134,7 @@ const T = {
     search: "Kërko produkt...",
     all: "Të gjitha",
     catalogError: "Produktet e reja nuk mund të ngarkoheshin nga serveri:",
+    catalogLoading: "Produktet po ngarkohen...",
     footerDesc: "Produkte dhe dhurata 3D të personalizuara, të bëra me porosi.",
     copy: "© 2026 Formify 3D. Të gjitha të drejtat e rezervuara.",
     lblColor: "Ngjyra",
@@ -242,8 +245,9 @@ const categories = [{
   s: ["Мали играчки", "Small toys", "Lodra të vogla"]
 }];
 const staticProducts = window.FORMIFY_STATIC_PRODUCTS;
-let products = [...staticProducts];
+let products = [];
 let liveSupabaseClient = null;
+let catalogLoading = true;
 /* ===== КОД / CODE ===== */
 const $ = id => document.getElementById(id);
 let lang = "mk";
@@ -261,7 +265,6 @@ let filterNow = "all",
 const t = k => T[lang][k],
   li = () => LANGS.indexOf(lang);
 const catName = id => categories.find(c => c.id === id)?.n[li()] || id;
-const legacyProductKey = (product, index) => `legacy:${product.img || `product-${index}`}`;
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -292,14 +295,13 @@ function showCatalogError(error) {
 }
 
 async function refreshLiveProducts() {
-  const [productsResult, hiddenKeysResult, categoriesResult] = await Promise.all([
+  const [productsResult, categoriesResult] = await Promise.all([
     liveSupabaseClient
       .from("products")
       .select("*")
       .eq("is_active", true)
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false }),
-    liveSupabaseClient.rpc("get_inactive_legacy_product_keys"),
     liveSupabaseClient
       .from("categories")
       .select("id, name_mk, name_en, name_sq, icon, color, sort_order")
@@ -307,15 +309,12 @@ async function refreshLiveProducts() {
       .order("id", { ascending: true })
   ]);
   if (productsResult.error) throw productsResult.error;
-  if (hiddenKeysResult.error) throw hiddenKeysResult.error;
   if (categoriesResult.error && categoriesResult.error.code !== "PGRST205") throw categoriesResult.error;
   if (categoriesResult.error) {
     console.warn("Supabase categories table is unavailable; using built-in categories.", categoriesResult.error);
   }
 
   const data = productsResult.data;
-  const visibleLegacyKeys = new Set(data.map(product => product.legacy_key).filter(Boolean));
-  const hiddenLegacyKeys = new Set(hiddenKeysResult.data.map(item => item.legacy_key));
   if (!categoriesResult.error) {
     categories.splice(0, categories.length, ...categoriesResult.data.map(category => ({
       id: category.id,
@@ -326,26 +325,19 @@ async function refreshLiveProducts() {
     })));
   }
   const categoriesById = new Map(categories.map(category => [category.id, category]));
-  products = [
-    ...staticProducts.filter((product, index) => {
-      const key = legacyProductKey(product, index);
-      return !visibleLegacyKeys.has(key) && !hiddenLegacyKeys.has(key)
-    }),
-    ...data.map(product => {
-      const category = categoriesById.get(product.category);
-      return {
-        c: product.category,
-        e: category?.e || "📦",
-        img: product.image_path
-          ? liveSupabaseClient.storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
-          : "",
-        bg: category?.bg || "#4d3b77",
-        l: product.label || "",
-        n: [product.name_mk, product.name_en, product.name_sq],
-        d: [product.description_mk, product.description_en, product.description_sq]
-      };
-    })
-  ];
+  products = data.map(product => {
+    const category = categoriesById.get(product.category);
+    return {
+      c: product.category,
+      e: category?.e || "📦",
+      img: window.getFormifyProductImageUrl(liveSupabaseClient, product.image_path),
+      bg: category?.bg || "#4d3b77",
+      l: product.label || "",
+      n: [product.name_mk, product.name_en, product.name_sq],
+      d: [product.description_mk, product.description_en, product.description_sq]
+    };
+  });
+  catalogLoading = false;
   $("catalogStatus").hidden = true;
   renderCatalog()
 }
@@ -353,7 +345,12 @@ async function refreshLiveProducts() {
 async function initializeLiveCatalog() {
   try {
     liveSupabaseClient = window.createFormifySupabaseClient();
-    if (!liveSupabaseClient) return;
+    if (!liveSupabaseClient) {
+      products = [...staticProducts];
+      catalogLoading = false;
+      renderCatalog();
+      return;
+    }
 
     await refreshLiveProducts();
     liveSupabaseClient
@@ -374,6 +371,8 @@ async function initializeLiveCatalog() {
         }
       })
   } catch (error) {
+    catalogLoading = false;
+    renderCatalog();
     showCatalogError(error)
   }
 }
@@ -382,7 +381,7 @@ function renderCatalog() {
   const q = $("search").value.toLowerCase(),
     L = li();
   const l = products.filter(p => (filterNow === "all" || p.c === filterNow) && (p.n[L] + " " + p.d[L] + " " + catName(p.c)).toLowerCase().includes(q));
-  $("products").innerHTML = l.length ? l.map(card).join("") : `<div class="empty">${t("empty")}</div>`
+  $("products").innerHTML = l.length ? l.map(card).join("") : `<div class="empty">${catalogLoading ? t("catalogLoading") : t("empty")}</div>`
 }
 
 function renderFilters() {

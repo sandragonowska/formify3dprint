@@ -13,3 +13,32 @@ window.createFormifySupabaseClient = function () {
 
   return window.supabase.createClient(url, anonKey);
 };
+
+window.getFormifyProductImageStoragePath = function (imageValue) {
+  const value = typeof imageValue === "string" ? imageValue.trim() : "";
+  if (!value) return "";
+  if (!/^https?:\/\//i.test(value)) return value;
+
+  const imageUrl = new URL(value);
+  const projectUrl = new URL(window.FORMIFY_SUPABASE_CONFIG.url);
+  const bucketPrefix = "/storage/v1/object/public/product-images/";
+  if (
+    imageUrl.protocol !== "https:" ||
+    imageUrl.origin !== projectUrl.origin ||
+    !imageUrl.pathname.startsWith(bucketPrefix)
+  ) {
+    throw new Error("Product image URL must be in this project's public product-images bucket.");
+  }
+
+  const path = decodeURIComponent(imageUrl.pathname.slice(bucketPrefix.length));
+  if (!path) throw new Error("Product image URL is missing its storage path.");
+  return path;
+};
+
+window.getFormifyProductImageUrl = function (client, imageValue) {
+  const value = typeof imageValue === "string" ? imageValue.trim() : "";
+  const path = window.getFormifyProductImageStoragePath(value);
+  if (!path) return "";
+  if (/^https:\/\//i.test(value)) return new URL(value).href;
+  return client.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+};
