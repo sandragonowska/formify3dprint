@@ -270,11 +270,12 @@ const $ = id => document.getElementById(id);
           const extension = image.name.includes(".") ? image.name.split(".").pop().toLowerCase() : "img";
           const safeExtension = /^[a-z0-9]+$/.test(extension) ? extension : "img";
           const imagePath = `${crypto.randomUUID()}.${safeExtension}`;
-          const { error: uploadError } = await supabaseClient.storage
+          const { data, error: uploadError } = await supabaseClient.storage
             .from("product-images")
             .upload(imagePath, image, { contentType: image.type, upsert: false });
           if (uploadError) throw uploadError;
-          uploadedPath = imagePath;
+          uploadedPath = data?.path || imagePath;
+          if (!data?.path) throw new Error("Supabase did not return the uploaded image path.");
         }
 
         const { error } = await supabaseClient.from("products").insert({

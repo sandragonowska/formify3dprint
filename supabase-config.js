@@ -17,7 +17,7 @@ window.createFormifySupabaseClient = function () {
 window.getFormifyProductImageStoragePath = function (imageValue) {
   const value = typeof imageValue === "string" ? imageValue.trim() : "";
   if (!value) return "";
-  if (!/^https?:\/\//i.test(value)) return value;
+  if (!/^https?:\/\//i.test(value)) return value.replace(/^\/?(?:images\/)?/, "");
 
   const imageUrl = new URL(value);
   const projectUrl = new URL(window.FORMIFY_SUPABASE_CONFIG.url);
