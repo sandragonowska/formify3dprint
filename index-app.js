@@ -277,7 +277,7 @@ function escapeHtml(value) {
 }
 
 function vis(o, alt) {
-  return o.img ? `<img src="${escapeHtml(o.img)}" alt="${escapeHtml(alt)}" loading="lazy">` : `<span class="symbol">${escapeHtml(o.e)}</span>`
+  return o.img ? `<img src="${escapeHtml(window.publicImage(o.img))}" alt="${escapeHtml(alt)}" loading="lazy">` : `<span class="symbol">${escapeHtml(o.e)}</span>`
 }
 
 function card(p) {
@@ -330,7 +330,7 @@ async function refreshLiveProducts() {
     return {
       c: product.category,
       e: category?.e || "📦",
-      img: window.getFormifyProductImageUrl(liveSupabaseClient, product.image_path),
+      img: product.image_path || "",
       bg: category?.bg || "#4d3b77",
       l: product.label || "",
       n: [product.name_mk, product.name_en, product.name_sq],
@@ -400,7 +400,7 @@ function openProduct(i) {
   selected = products[i];
   const s = selected;
   $("mvisual").style.background = s.bg;
-  $("mvisual").innerHTML = s.img ? `<img src="${escapeHtml(s.img)}" alt="${escapeHtml(s.n[li()])}">` : escapeHtml(s.e);
+  $("mvisual").innerHTML = s.img ? `<img src="${escapeHtml(window.publicImage(s.img))}" alt="${escapeHtml(s.n[li()])}">` : escapeHtml(s.e);
   $("mcat").textContent = catName(s.c);
   $("mtitle").textContent = s.n[li()];
   $("mdesc").textContent = s.d[li()];
@@ -465,13 +465,13 @@ function renderOrderGuide() {
   $("guideStrip").innerHTML = ORDER_GUIDE.map((step, index) => {
     const title = step.title[li()];
     const label = `${t("guideOpenImage").replace("{n}", index + 1)}: ${title}`;
-    return `<button class="guide-thumb" type="button" data-guide-open="${index}" aria-label="${escapeHtml(label)}"><img src="${escapeHtml(step.image)}" alt="" loading="lazy" decoding="async"></button>`;
+    return `<button class="guide-thumb" type="button" data-guide-open="${index}" aria-label="${escapeHtml(label)}"><img src="${escapeHtml(window.publicImage(step.image))}" alt="" loading="lazy" decoding="async"></button>`;
   }).join("");
 }
 
 function renderGuideLightbox() {
   const step = ORDER_GUIDE[guideLightboxIndex];
-  $("guideLightboxImage").src = step.image;
+  $("guideLightboxImage").src = window.publicImage(step.image);
   $("guideLightboxImage").alt = step.title[li()];
   $("guideLightboxCounter").textContent = `${t("guideStep")} ${guideLightboxIndex + 1} ${t("guideOf")} ${ORDER_GUIDE.length}`;
 }

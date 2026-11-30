@@ -62,7 +62,7 @@ const $ = id => document.getElementById(id);
         if (product.image_path) {
           const image = document.createElement("img");
           image.alt = "";
-          image.src = window.getFormifyProductImageUrl(supabaseClient, product.image_path);
+          image.src = window.publicImage(product.image_path);
           row.append(image);
         } else {
           const spacer = document.createElement("span");

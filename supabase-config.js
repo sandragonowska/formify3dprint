@@ -2,6 +2,8 @@ window.FORMIFY_SUPABASE_CONFIG = {
   url: "https://vgxjwutyxrbqvnurwxte.supabase.co",
   anonKey: "sb_publishable_1SXcJ9qTFrt74zVrfUyTrQ_lNUSPgiD"
 };
+const SUPABASE_URL = window.FORMIFY_SUPABASE_CONFIG.url.replace(/\/+$/, "");
+const PRODUCT_IMAGES_BUCKET = "product-images";
 
 window.createFormifySupabaseClient = function () {
   const { url, anonKey } = window.FORMIFY_SUPABASE_CONFIG;
@@ -17,11 +19,11 @@ window.createFormifySupabaseClient = function () {
 window.getFormifyProductImageStoragePath = function (imageValue) {
   const value = typeof imageValue === "string" ? imageValue.trim() : "";
   if (!value) return "";
-  if (!/^https?:\/\//i.test(value)) return value.replace(/^\/?(?:images\/)?/, "");
+  if (!/^https?:\/\//i.test(value)) return value.replace(/^\/+/, "");
 
   const imageUrl = new URL(value);
-  const projectUrl = new URL(window.FORMIFY_SUPABASE_CONFIG.url);
-  const bucketPrefix = "/storage/v1/object/public/product-images/";
+  const projectUrl = new URL(SUPABASE_URL);
+  const bucketPrefix = `/storage/v1/object/public/${PRODUCT_IMAGES_BUCKET}/`;
   if (
     imageUrl.protocol !== "https:" ||
     imageUrl.origin !== projectUrl.origin ||
@@ -35,10 +37,25 @@ window.getFormifyProductImageStoragePath = function (imageValue) {
   return path;
 };
 
-window.getFormifyProductImageUrl = function (client, imageValue) {
+window.publicImage = function (imageValue) {
   const value = typeof imageValue === "string" ? imageValue.trim() : "";
-  const path = window.getFormifyProductImageStoragePath(value);
-  if (!path) return "";
-  if (/^https:\/\//i.test(value)) return new URL(value).href;
-  return client.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+  if (!value) return "";
+  if (/^https?:\/\//i.test(value)) {
+    const imageUrl = new URL(value);
+    const projectUrl = new URL(SUPABASE_URL);
+    const bucketPrefix = `/storage/v1/object/public/${PRODUCT_IMAGES_BUCKET}/`;
+    if (
+      imageUrl.protocol !== "https:" ||
+      imageUrl.origin !== projectUrl.origin ||
+      !imageUrl.pathname.startsWith(bucketPrefix)
+    ) {
+      throw new Error("Product image URL must be in this project's public product-images bucket.");
+    }
+    return imageUrl.href;
+  }
+
+  const path = value.replace(/^\/+/, "");
+  // Guide and offline catalog images are served from the site, not Supabase Storage.
+  if (!path || path.startsWith("images/")) return path;
+  return `${SUPABASE_URL}/storage/v1/object/public/${PRODUCT_IMAGES_BUCKET}/${path}`;
 };
