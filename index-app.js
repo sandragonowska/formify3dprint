@@ -52,6 +52,8 @@ const T = {
     toast: "Пораката е копирана — залепи ја во разговорот.",
     msgGeneral: "Здраво Formify 3D! Сакам да нарачам.",
     msgOrder: "Здраво Formify 3D! Сакам да нарачам: {n}.",
+    msgCode: "\nШифра: {code}.",
+    msgLink: "\nЛинк до производот: {link}",
     msgColor: " Боја: {c}.",
     msgNote: " Детали: {d}.",
     msgEnd: " Ве молам потврдете достапност и испорака."
@@ -101,6 +103,8 @@ const T = {
     toast: "Message copied — paste it into the chat.",
     msgGeneral: "Hello Formify 3D! I would like to place an order.",
     msgOrder: "Hello Formify 3D! I would like to order: {n}.",
+    msgCode: "\nProduct code: {code}.",
+    msgLink: "\nProduct link: {link}",
     msgColor: " Color: {c}.",
     msgNote: " Details: {d}.",
     msgEnd: " Please confirm availability and delivery."
@@ -150,6 +154,8 @@ const T = {
     toast: "Mesazhi u kopjua — ngjite në bisedë.",
     msgGeneral: "Përshëndetje Formify 3D! Dua të bëj një porosi.",
     msgOrder: "Përshëndetje Formify 3D! Dua të porosis: {n}.",
+    msgCode: "\nKodi i produktit: {code}.",
+    msgLink: "\nLidhja e produktit: {link}",
     msgColor: " Ngjyra: {c}.",
     msgNote: " Detaje: {d}.",
     msgEnd: " Ju lutem konfirmoni disponueshmërinë dhe dërgesën."
@@ -244,7 +250,24 @@ const categories = [{
   n: ["Деца и играчки", "Kids & toys", "Fëmijë dhe lodra"],
   s: ["Мали играчки", "Small toys", "Lodra të vogla"]
 }];
-const staticProducts = window.FORMIFY_STATIC_PRODUCTS;
+function legacyStaticProductCode(product, index) {
+  const filename = product.img?.split("/").pop()?.replace(/\.[^.]+$/, "");
+  const identifier = filename?.toUpperCase().replace(/[^A-Z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return identifier ? `F3D-${identifier}` : `F3D-STATIC-${String(index + 1).padStart(4, "0")}`;
+}
+function staticProductCode(index) {
+  return `F3D-${String(index + 1).padStart(3, "0")}`;
+}
+function productCodeFromId(id) {
+  const identifier = String(id ?? "").replace(/-/g, "").slice(0, 16).toUpperCase();
+  if (!identifier) throw new Error("Cannot identify a product without its database ID.");
+  return `F3D-${identifier}`;
+}
+const staticProducts = window.FORMIFY_STATIC_PRODUCTS.map((product, index) => ({
+  ...product,
+  code: product.code || staticProductCode(index),
+  legacyCode: legacyStaticProductCode(product, index)
+}));
 let products = [];
 let liveSupabaseClient = null;
 let catalogLoading = true;
@@ -328,8 +351,10 @@ async function refreshLiveProducts() {
   products = data.map(product => {
     const category = categoriesById.get(product.category);
     return {
+      id: product.id,
       c: product.category,
       e: category?.e || "📦",
+      code: product.product_code || productCodeFromId(product.id),
       img: product.image_path || "",
       bg: category?.bg || "#4d3b77",
       l: product.label || "",
@@ -349,10 +374,12 @@ async function initializeLiveCatalog() {
       products = [...staticProducts];
       catalogLoading = false;
       renderCatalog();
+      openProductFromHash();
       return;
     }
 
     await refreshLiveProducts();
+    openProductFromHash();
     liveSupabaseClient
       .channel("formify-live-products")
       .on("postgres_changes", {
@@ -407,6 +434,19 @@ function openProduct(i) {
   modal.classList.add("show")
 }
 
+function openProductFromHash() {
+  const code = new URLSearchParams(location.hash.slice(1)).get("product");
+  if (!code) return;
+  const index = products.findIndex(product =>
+    product.code === code ||
+    product.legacyCode === code ||
+    (product.id && productCodeFromId(product.id) === code)
+  );
+  if (index >= 0) openProduct(index)
+}
+
+window.addEventListener("hashchange", openProductFromHash);
+
 function closeModal() {
   modal.classList.remove("show")
 }
@@ -432,6 +472,10 @@ function orderProduct(p, color, note) {
   if (color) m += t("msgColor").replace("{c}", color);
   if (note) m += t("msgNote").replace("{d}", note);
   m += t("msgEnd");
+  const productUrl = new URL("https://formify3d.org/");
+  productUrl.hash = `product=${encodeURIComponent(p.code)}`;
+  m += t("msgCode").replace("{code}", p.code);
+  m += t("msgLink").replace("{link}", productUrl.href);
   closeModal();
   pick(m)
 }

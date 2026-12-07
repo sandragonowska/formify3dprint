@@ -16,6 +16,12 @@ const $ = id => document.getElementById(id);
       element.hidden = !message;
     }
 
+    function productCodeFromId(id) {
+      const identifier = String(id ?? "").replace(/-/g, "").slice(0, 16).toUpperCase();
+      if (!identifier) throw new Error("Cannot identify a product without its database ID.");
+      return `F3D-${identifier}`;
+    }
+
     async function loadCategories() {
       const { data, error } = await supabaseClient
         .from("categories")
@@ -40,7 +46,7 @@ const $ = id => document.getElementById(id);
       showMessage($("listMessage"), "");
       const { data, error } = await supabaseClient
         .from("products")
-        .select("id, category, name_mk, description_mk, image_path, sort_order, legacy_key, is_active")
+        .select("*")
         .order("sort_order", { ascending: true })
         .order("created_at", { ascending: false });
       if (error) throw error;
@@ -72,7 +78,7 @@ const $ = id => document.getElementById(id);
         const info = document.createElement("div");
         const title = document.createElement("p");
         title.className = "item-title";
-        title.textContent = product.name_mk;
+        title.textContent = `${product.product_code || productCodeFromId(product.id)} · ${product.name_mk}`;
         const description = document.createElement("p");
         description.className = "item-info";
         description.textContent = `${categoryLabels.get(product.category) || product.category} · ${product.description_mk}`;
