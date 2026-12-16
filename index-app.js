@@ -52,6 +52,7 @@ const T = {
     toast: "Пораката е копирана — залепи ја во разговорот.",
     msgGeneral: "Здраво Formify 3D! Сакам да нарачам.",
     msgOrder: "Здраво Formify 3D! Сакам да нарачам: {n}.",
+    msgPrice: "\nЦена: {price}",
     msgCode: "\nШифра: {code}.",
     msgLink: "\nЛинк до производот: {link}",
     msgColor: " Боја: {c}.",
@@ -103,6 +104,7 @@ const T = {
     toast: "Message copied — paste it into the chat.",
     msgGeneral: "Hello Formify 3D! I would like to place an order.",
     msgOrder: "Hello Formify 3D! I would like to order: {n}.",
+    msgPrice: "\nPrice: {price}",
     msgCode: "\nProduct code: {code}.",
     msgLink: "\nProduct link: {link}",
     msgColor: " Color: {c}.",
@@ -154,6 +156,7 @@ const T = {
     toast: "Mesazhi u kopjua — ngjite në bisedë.",
     msgGeneral: "Përshëndetje Formify 3D! Dua të bëj një porosi.",
     msgOrder: "Përshëndetje Formify 3D! Dua të porosis: {n}.",
+    msgPrice: "\nÇmimi: {price}",
     msgCode: "\nKodi i produktit: {code}.",
     msgLink: "\nLidhja e produktit: {link}",
     msgColor: " Ngjyra: {c}.",
@@ -299,6 +302,15 @@ function escapeHtml(value) {
   })[char])
 }
 
+function formatPrice(value) {
+  if (value === null || value === undefined || value === "") return "";
+  const amount = Number(value);
+  if (!Number.isSafeInteger(amount) || amount < 0) {
+    throw new Error("Product price must be a non-negative whole number of denars.");
+  }
+  return `${new Intl.NumberFormat("mk-MK").format(amount)} ден.`;
+}
+
 function vis(o, alt) {
   return o.img ? `<img src="${escapeHtml(window.publicImage(o.img))}" alt="${escapeHtml(alt)}" loading="lazy">` : `<span class="symbol">${escapeHtml(o.e)}</span>`
 }
@@ -306,8 +318,10 @@ function vis(o, alt) {
 function card(p) {
   const i = products.indexOf(p),
     n = p.n[li()],
-    label = p.l ? `<span class="flag">${escapeHtml(p.l)}</span>` : "";
-  return `<article class="product"><div class="visual" style="--tone:${p.bg}" data-open-product="${i}">${label}${vis(p,n)}</div><div class="pbody"><div class="pcat">${escapeHtml(catName(p.c))}</div><h3>${escapeHtml(n)}</h3><div class="pact"><button class="btn btn-order" data-order-product="${i}">${t("order")}</button><button class="btn btn-ghost detail" data-open-product="${i}">${t("details")}</button></div></div></article>`
+    label = p.l ? `<span class="flag">${escapeHtml(p.l)}</span>` : "",
+    price = formatPrice(p.price),
+    priceBadge = price ? `<span class="price-badge">${escapeHtml(price)}</span>` : "";
+  return `<article class="product"><div class="visual" style="--tone:${p.bg}" data-open-product="${i}">${label}${vis(p,n)}${priceBadge}</div><div class="pbody"><div class="pcat">${escapeHtml(catName(p.c))}</div><h3>${escapeHtml(n)}</h3><div class="pact"><button class="btn btn-order" data-order-product="${i}">${t("order")}</button><button class="btn btn-ghost detail" data-open-product="${i}">${t("details")}</button></div></div></article>`
 }
 
 function showCatalogError(error) {
@@ -358,6 +372,7 @@ async function refreshLiveProducts() {
       img: product.image_path || "",
       bg: category?.bg || "#4d3b77",
       l: product.label || "",
+      price: product.price ?? null,
       n: [product.name_mk, product.name_en, product.name_sq],
       d: [product.description_mk, product.description_en, product.description_sq]
     };
@@ -430,6 +445,9 @@ function openProduct(i) {
   $("mvisual").innerHTML = s.img ? `<img src="${escapeHtml(window.publicImage(s.img))}" alt="${escapeHtml(s.n[li()])}">` : escapeHtml(s.e);
   $("mcat").textContent = catName(s.c);
   $("mtitle").textContent = s.n[li()];
+  const price = formatPrice(s.price);
+  $("mprice").textContent = price;
+  $("mprice").hidden = !price;
   $("mdesc").textContent = s.d[li()];
   modal.classList.add("show")
 }
@@ -469,6 +487,8 @@ function toast(m) {
 
 function orderProduct(p, color, note) {
   let m = t("msgOrder").replace("{n}", p.n[li()]);
+  const price = formatPrice(p.price);
+  if (price) m += t("msgPrice").replace("{price}", price);
   if (color) m += t("msgColor").replace("{c}", color);
   if (note) m += t("msgNote").replace("{d}", note);
   m += t("msgEnd");

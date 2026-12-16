@@ -76,6 +76,11 @@
     .item img { width: 76px; height: 76px; object-fit: contain; object-position: center; border-radius: 8px; background: #0c0c11 }
     .item-title { font-weight: 800; margin: 0 0 4px }
     .item-info { color: var(--muted); font-size: 13px; margin: 0 }
+    .price-edit { display: flex; align-items: end; gap: 8px; margin-top: 10px; flex-wrap: wrap }
+    .price-edit label { color: var(--muted); font-size: 12px }
+    .price-edit input { width: 140px; padding: 8px 10px }
+    .price-save { border: 1px solid #3a3a4d; background: #252533; color: var(--ink); border-radius: 8px; padding: 8px 11px; font-weight: 700 }
+    .price-save:disabled { opacity: .6; cursor: wait }
     .delete { border: 1px solid #633342; background: #321b24; color: #ffd9e2; border-radius: 8px; padding: 8px 11px }
     .delete:disabled { opacity: .6; cursor: wait }
     @media (max-width: 650px) {
