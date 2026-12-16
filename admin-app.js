@@ -16,6 +16,14 @@ const $ = id => document.getElementById(id);
       element.hidden = !message;
     }
 
+    function productErrorMessage(error) {
+      const message = error?.message || String(error);
+      if (error?.code === "PGRST204" || (/\bprice\b.*\bcolumn\b|\bcolumn\b.*\bprice\b/i.test(message))) {
+        return `Полето за цена недостасува во базата. Изврши ја supabase-price-migration.sql во Supabase SQL Editor. (${message})`;
+      }
+      return message;
+    }
+
     function productCodeFromId(id) {
       const identifier = String(id ?? "").replace(/-/g, "").slice(0, 16).toUpperCase();
       if (!identifier) throw new Error("Cannot identify a product without its database ID.");
@@ -82,7 +90,34 @@ const $ = id => document.getElementById(id);
         const description = document.createElement("p");
         description.className = "item-info";
         description.textContent = `${categoryLabels.get(product.category) || product.category} · ${product.description_mk}`;
-        info.append(title, description);
+        const priceEdit = document.createElement("div");
+        priceEdit.className = "price-edit";
+        const priceId = `price-${product.id}`;
+        const priceLabel = document.createElement("label");
+        priceLabel.htmlFor = priceId;
+        priceLabel.textContent = "Цена (ден.)";
+        const priceInput = document.createElement("input");
+        priceInput.id = priceId;
+        priceInput.type = "number";
+        priceInput.min = "0";
+        priceInput.step = "1";
+        priceInput.inputMode = "numeric";
+        priceInput.placeholder = "по договор";
+        priceInput.value = product.price ?? "";
+        priceInput.setAttribute("aria-label", `Цена во денари за ${product.name_mk}`);
+        const savePrice = document.createElement("button");
+        savePrice.className = "price-save";
+        savePrice.type = "button";
+        savePrice.textContent = "Зачувај цена";
+        savePrice.addEventListener("click", () => updateProductPrice(product, priceInput, savePrice));
+        priceInput.addEventListener("keydown", event => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            updateProductPrice(product, priceInput, savePrice);
+          }
+        });
+        priceEdit.append(priceLabel, priceInput, savePrice);
+        info.append(title, description, priceEdit);
         row.append(info);
 
         const remove = document.createElement("button");
@@ -97,6 +132,32 @@ const $ = id => document.getElementById(id);
         }
         row.append(remove);
         list.append(row);
+      }
+    }
+
+    async function updateProductPrice(product, input, button) {
+      const rawPrice = input.value.trim();
+      const price = rawPrice === "" ? null : Number(rawPrice);
+      if (price !== null && (!Number.isSafeInteger(price) || price < 0)) {
+        showMessage($("listMessage"), "Цената мора да биде цел број од 0 или повеќе денари.", "error");
+        input.focus();
+        return;
+      }
+
+      button.disabled = true;
+      showMessage($("listMessage"), "");
+      try {
+        const { error } = await supabaseClient
+          .from("products")
+          .update({ price })
+          .eq("id", product.id);
+        if (error) throw error;
+        await loadProducts();
+        showMessage($("listMessage"), "Цената е зачувана.", "success");
+      } catch (error) {
+        showMessage($("listMessage"), productErrorMessage(error), "error");
+      } finally {
+        button.disabled = false;
       }
     }
 
@@ -269,6 +330,11 @@ const $ = id => document.getElementById(id);
         const formData = new FormData(form);
         const image = formData.get("image");
         if (image.size > 10 * 1024 * 1024) throw new Error("Фотографијата мора да биде помала од 10 MB.");
+        const rawPrice = String(formData.get("price") || "").trim();
+        const price = rawPrice === "" ? null : Number(rawPrice);
+        if (price !== null && (!Number.isSafeInteger(price) || price < 0)) {
+          throw new Error("Цената мора да биде цел број од 0 или повеќе денари.");
+        }
 
         if (image.size > 0) {
           const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
@@ -294,6 +360,7 @@ const $ = id => document.getElementById(id);
           description_sq: formData.get("description_sq").trim(),
           image_path: uploadedPath,
           label: formData.get("label").trim() || null,
+          price,
           sort_order: Number(formData.get("sort_order")) || 0
         });
         if (error) throw error;
@@ -306,7 +373,7 @@ const $ = id => document.getElementById(id);
         showMessage($("formMessage"), "Производот е зачуван и додаден во каталогот.", "success");
         await loadProducts();
       } catch (error) {
-        let message = error.message || String(error);
+        let message = productErrorMessage(error);
         if (uploadedPath) {
           const { error: cleanupError } = await supabaseClient.storage
             .from("product-images")
