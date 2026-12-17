@@ -800,14 +800,16 @@ header {
     mix-blend-mode: multiply
 }
 
-.btn-order {
+.btn-order,
+.btn-neon {
     background: var(--lime);
     color: #1a0d45;
     border: 1.5px solid #1a0d45;
     box-shadow: 3px 3px 0 #1a0d45
 }
 
-.btn-order:hover {
+.btn-order:hover,
+.btn-neon:hover {
     transform: translate(-1px, -1px);
     box-shadow: 4px 4px 0 #1a0d45
 }
@@ -1046,14 +1048,29 @@ nav a:hover {
     color: var(--lime)
 }
 
-.btn-order {
+.btn-order,
+.btn-neon {
     border: 0;
     box-shadow: 0 6px 26px #c8ff2e3a
 }
 
-.btn-order:hover {
+.btn-order:hover,
+.btn-neon:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 32px #c8ff2e55
+}
+
+.btn-pink {
+    background: var(--accent);
+    color: #0c0c11;
+    border: 1.5px solid var(--accent);
+    box-shadow: 0 6px 26px #ff4fa33a
+}
+
+.btn-pink:hover {
+    border-color: var(--accent);
+    color: #0c0c11;
+    box-shadow: 0 10px 32px #ff4fa355
 }
 
 .fab {
