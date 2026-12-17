@@ -43,12 +43,27 @@
         <h2>Администраторски панел</h2>
         <button class="btn secondary" id="signOutButton" type="button">Одјави се</button>
       </div>
-      <nav class="admin-tabs" role="tablist" aria-label="Администраторски функции">
-        <button class="admin-tab" id="addProductTab" type="button" role="tab" aria-selected="true" aria-controls="addProductPanel" tabindex="0">Додај производ</button>
-        <button class="admin-tab" id="addCategoryTab" type="button" role="tab" aria-selected="false" aria-controls="addCategoryPanel" tabindex="-1">Додај категорија</button>
-        <button class="admin-tab" id="pricesTab" type="button" role="tab" aria-selected="false" aria-controls="pricesPanel" tabindex="-1">Цени</button>
-        <button class="admin-tab" id="orderingTab" type="button" role="tab" aria-selected="false" aria-controls="orderingPanel" tabindex="-1">Редослед</button>
-      </nav>
+      <div class="admin-navigation">
+        <p class="admin-navigation-title">Избери функција</p>
+        <nav class="admin-tabs" role="tablist" aria-label="Администраторски функции">
+          <button class="admin-tab" id="addProductTab" type="button" role="tab" aria-selected="true" aria-controls="addProductPanel" tabindex="0">
+            <span class="admin-tab-icon" aria-hidden="true">＋</span>
+            <span class="admin-tab-copy"><span class="admin-tab-label">Додај производ</span><span class="admin-tab-hint">Информации и слика</span></span>
+          </button>
+          <button class="admin-tab" id="addCategoryTab" type="button" role="tab" aria-selected="false" aria-controls="addCategoryPanel" tabindex="-1">
+            <span class="admin-tab-icon" aria-hidden="true">▦</span>
+            <span class="admin-tab-copy"><span class="admin-tab-label">Додај категорија</span><span class="admin-tab-hint">Организирај го каталогот</span></span>
+          </button>
+          <button class="admin-tab" id="pricesTab" type="button" role="tab" aria-selected="false" aria-controls="pricesPanel" tabindex="-1">
+            <span class="admin-tab-icon" aria-hidden="true">ден</span>
+            <span class="admin-tab-copy"><span class="admin-tab-label">Цени</span><span class="admin-tab-hint">Уреди цени на производи</span></span>
+          </button>
+          <button class="admin-tab" id="orderingTab" type="button" role="tab" aria-selected="false" aria-controls="orderingPanel" tabindex="-1">
+            <span class="admin-tab-icon" aria-hidden="true">↕</span>
+            <span class="admin-tab-copy"><span class="admin-tab-label">Редослед</span><span class="admin-tab-hint">Подреди го приказот</span></span>
+          </button>
+        </nav>
+      </div>
 
       <section class="tab-panel" id="addProductPanel" role="tabpanel" aria-labelledby="addProductTab" tabindex="0">
         <div class="panel">
