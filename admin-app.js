@@ -52,6 +52,7 @@ const $ = id => document.getElementById(id);
 
     async function loadProducts() {
       showMessage($("listMessage"), "");
+      showMessage($("orderingMessage"), "");
       const { data, error } = await supabaseClient
         .from("products")
         .select("*")
@@ -60,12 +61,15 @@ const $ = id => document.getElementById(id);
       if (error) throw error;
 
       const list = $("productList");
+      const orderingList = $("orderingProductList");
       list.replaceChildren();
+      orderingList.replaceChildren();
       if (!data.length) {
         const empty = document.createElement("p");
         empty.className = "hint";
         empty.textContent = "Сè уште нема производи додадени преку админот.";
         list.append(empty);
+        orderingList.append(empty.cloneNode(true));
         return;
       }
 
@@ -132,6 +136,61 @@ const $ = id => document.getElementById(id);
         }
         row.append(remove);
         list.append(row);
+
+        if (product.is_active === true) {
+          const orderRow = document.createElement("article");
+          orderRow.className = "item ordering-item";
+          if (product.image_path) {
+            const image = document.createElement("img");
+            image.alt = "";
+            image.src = window.publicImage(product.image_path);
+            orderRow.append(image);
+          } else {
+            orderRow.append(document.createElement("span"));
+          }
+
+          const orderInfo = document.createElement("div");
+          const orderTitle = document.createElement("p");
+          orderTitle.className = "item-title";
+          orderTitle.textContent = `${product.product_code || productCodeFromId(product.id)} · ${product.name_mk}`;
+          const orderEdit = document.createElement("div");
+          orderEdit.className = "price-edit";
+          const orderId = `sort-order-${product.id}`;
+          const orderLabel = document.createElement("label");
+          orderLabel.htmlFor = orderId;
+          orderLabel.textContent = "Редослед (помалку = повисоко)";
+          const orderInput = document.createElement("input");
+          orderInput.id = orderId;
+          orderInput.type = "number";
+          orderInput.min = "0";
+          orderInput.step = "1";
+          orderInput.required = true;
+          orderInput.inputMode = "numeric";
+          orderInput.value = product.sort_order ?? 0;
+          orderInput.setAttribute("aria-label", `Редослед за ${product.name_mk}`);
+          const saveOrder = document.createElement("button");
+          saveOrder.className = "price-save";
+          saveOrder.type = "button";
+          saveOrder.textContent = "Зачувај";
+          saveOrder.addEventListener("click", () => updateProductOrder(product, orderInput, saveOrder));
+          orderInput.addEventListener("keydown", event => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              updateProductOrder(product, orderInput, saveOrder);
+            }
+          });
+          orderEdit.append(orderLabel, orderInput, saveOrder);
+          orderInfo.append(orderTitle, orderEdit);
+          orderRow.append(orderInfo);
+          orderingList.append(orderRow);
+        }
+      }
+
+      if (!orderingList.childElementCount) {
+        const empty = document.createElement("p");
+        empty.className = "hint";
+        empty.textContent = "Нема активни производи за уредување на редоследот.";
+        orderingList.append(empty);
       }
     }
 
@@ -156,6 +215,32 @@ const $ = id => document.getElementById(id);
         showMessage($("listMessage"), "Цената е зачувана.", "success");
       } catch (error) {
         showMessage($("listMessage"), productErrorMessage(error), "error");
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function updateProductOrder(product, input, button) {
+      const rawOrder = input.value.trim();
+      const sortOrder = rawOrder === "" ? NaN : Number(rawOrder);
+      if (!Number.isSafeInteger(sortOrder) || sortOrder < 0) {
+        showMessage($("orderingMessage"), "Редоследот мора да биде цел број од 0 или повеќе.", "error");
+        input.focus();
+        return;
+      }
+
+      button.disabled = true;
+      showMessage($("orderingMessage"), "");
+      try {
+        const { error } = await supabaseClient
+          .from("products")
+          .update({ sort_order: sortOrder })
+          .eq("id", product.id);
+        if (error) throw error;
+        await loadProducts();
+        showMessage($("orderingMessage"), "Редоследот е зачуван.", "success");
+      } catch (error) {
+        showMessage($("orderingMessage"), error.message || String(error), "error");
       } finally {
         button.disabled = false;
       }
@@ -264,6 +349,39 @@ const $ = id => document.getElementById(id);
       } catch (error) {
         showMessage($("listMessage"), error.message || String(error), "error");
       }
+    });
+
+    $("refreshOrderingButton").addEventListener("click", async () => {
+      try {
+        await loadProducts();
+      } catch (error) {
+        showMessage($("orderingMessage"), error.message || String(error), "error");
+      }
+    });
+
+    const adminTabs = Array.from(document.querySelectorAll(".admin-tab"));
+    function activateAdminTab(tab, moveFocus = false) {
+      for (const candidate of adminTabs) {
+        const selected = candidate === tab;
+        candidate.setAttribute("aria-selected", String(selected));
+        candidate.tabIndex = selected ? 0 : -1;
+        $(candidate.getAttribute("aria-controls")).hidden = !selected;
+      }
+      if (moveFocus) tab.focus();
+    }
+
+    adminTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateAdminTab(tab));
+      tab.addEventListener("keydown", event => {
+        let nextIndex;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % adminTabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + adminTabs.length) % adminTabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = adminTabs.length - 1;
+        else return;
+        event.preventDefault();
+        activateAdminTab(adminTabs[nextIndex], true);
+      });
     });
 
     $("categoryForm").addEventListener("submit", async event => {
