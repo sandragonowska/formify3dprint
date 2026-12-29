@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Персонализирана сликовница во која вашето дете е херој. Изберете пакет и дознајте како ја создаваме приказната." id="metaDesc" name="description"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com; font-src 'self' data: https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta content="#0c0c11" name="theme-color"/>
+<link href="/favicon.png" rel="icon" type="image/png"/>
+<link rel="canonical" href="https://formify3d.org/story-studio.html"/>
+<title>Story Studio — Formify 3D</title>
+<link rel="stylesheet" href="index.css"/>
+<link rel="stylesheet" href="story-studio.css"/>
+</head>
+<body data-page="story-studio">
+<header><div class="wrap nav">
+<a aria-label="Formify 3D" class="brand" href="index.html">FORMIFY<b>3D</b></a>
+<nav><a data-i18n="navHome" href="index.html"></a><a data-i18n="nav3" href="index.html#catalog"></a><a aria-current="page" data-i18n="navStoryStudio" href="story-studio.html"></a></nav>
+<div class="navright"><div class="lang" id="lang"></div></div>
+</div></header>
+<main id="top">
+<section class="storybook-section"><div class="wrap"><figure class="storybook-banner"><img src="images/storybooks/story-studio-banner.jpeg" alt="Персонализирана сликовница — Трансформирајте ги соништата на вашето дете во приказна" decoding="async"/></figure><div class="storybook-production" aria-labelledby="storybookProductionTitle"><div class="storybook-production-heading"><div class="eyebrow" data-i18n="storybookProductionEyebrow"></div><h2 id="storybookProductionTitle" data-i18n="storybookProductionTitle"></h2><p data-i18n="storybookProductionText"></p></div><div class="storybook-production-cards">
+<article class="storybook-production-card"><img src="images/storybooks/process/photo-to-book.JPG" alt="Од фотографија до персонализиран лик, сликовница и подарок" loading="lazy" decoding="async"/><h3 data-i18n="storybookVisual1Title"></h3><p data-i18n="storybookVisual1Text"></p></article>
+<article class="storybook-production-card"><img src="images/storybooks/process/production-process.JPG" alt="Чекори за изработка на персонализирана сликовница" loading="lazy" decoding="async"/><h3 data-i18n="storybookVisual2Title"></h3><p data-i18n="storybookVisual2Text"></p></article>
+<article class="storybook-production-card"><img src="images/storybooks/process/from-idea-to-order.JPG" alt="Фази од приказната и илустрациите до нарачката" loading="lazy" decoding="async"/><h3 data-i18n="storybookVisual3Title"></h3><p data-i18n="storybookVisual3Text"></p></article>
+</div></div></div></section>
+<section class="storybook-order-form-section" aria-labelledby="storybookFormTitle"><div class="wrap"><form class="storybook-order-form" id="storybookOrderForm">
+<div class="storybook-form-heading"><div class="eyebrow" data-i18n="storybookFormEyebrow"></div><h2 id="storybookFormTitle" data-i18n="storybookFormTitle"></h2><p data-i18n="storybookFormIntro"></p></div>
+<fieldset><legend><span>1</span><span data-i18n="storybookFormPackage"></span><small data-i18n="storybookRequired"></small></legend><div class="storybook-package-options">
+<label><input type="radio" name="storybookPackage" value="Сликовница" data-price="1000" required><span><strong data-i18n="storybookOptionBook"></strong><b>1.000 ден.</b></span></label>
+<label><input type="radio" name="storybookPackage" value="Сликовница + Аудиокнига" data-price="1500"><span><strong data-i18n="storybookOptionAudio"></strong><b>1.500 ден.</b></span></label>
+<label><input type="radio" name="storybookPackage" value="Сликовница + Аудио + Видео" data-price="2000"><span><strong data-i18n="storybookOptionVideo"></strong><b>2.000 ден.</b></span></label>
+<label><input type="radio" name="storybookPackage" value="Само видео / цртан филм" data-price="1000"><span><strong data-i18n="storybookOptionDigital"></strong><b>1.000 ден.</b></span></label>
+<label><input type="radio" name="storybookPackage" value="Винил фигура (3D печат)" data-price="600"><span><strong data-i18n="storybookOptionVinyl"></strong><b>600 ден.</b></span></label>
+</div></fieldset>
+<fieldset><legend><span>2</span><span data-i18n="storybookFormChild"></span></legend><div class="storybook-form-grid">
+<label class="storybook-field"><span data-i18n="storybookChildName"></span><input name="childName" type="text" autocomplete="off" required></label>
+<label class="storybook-field"><span data-i18n="storybookChildAge"></span><select name="childAge" required><option value="" data-i18n="storybookSelect"></option><option>2–4</option><option>5–7</option><option>8–10</option><option>11–13</option></select></label>
+<label class="storybook-field"><span data-i18n="storybookMainCharacter"></span><select name="mainCharacter" required><option value="" data-i18n="storybookSelect"></option><option data-i18n="storybookCharacterChild"></option><option data-i18n="storybookCharacterSiblings"></option><option data-i18n="storybookCharacterPet"></option></select></label>
+<label class="storybook-field storybook-field-wide"><span data-i18n="storybookHobbies"></span><input name="hobbies" type="text" required></label>
+<label class="storybook-field storybook-field-wide"><span data-i18n="storybookFavorite"></span><input name="favorite" type="text"></label>
+<label class="storybook-field storybook-field-wide"><span data-i18n="storybookTheme"></span><input name="theme" type="text" placeholder="Магична авантура, принцези, суперхерои..."></label>
+<label class="storybook-field storybook-field-wide"><span data-i18n="storybookDedication"></span><textarea name="dedication" rows="3"></textarea></label>
+</div></fieldset>
+<fieldset><legend><span>3</span><span data-i18n="storybookFormAddons"></span></legend><div class="storybook-addon-grid">
+<label><input type="checkbox" name="addon" value="Двострана илустрација" data-price="500"><span><strong data-i18n="storybookAddonIllustration"></strong><b>+500 ден.</b></span></label>
+<label><input type="checkbox" name="addon" value="Уште еден карактер" data-price="500"><span><strong data-i18n="storybookAddonCharacter"></strong><b>+500 ден.</b></span></label>
+<label><input type="checkbox" name="addon" value="Персонализирана боенка" data-price="1000"><span><strong data-i18n="storybookAddonColoring"></strong><b>+1.000 ден.</b></span></label>
+<label><input type="checkbox" name="addon" value="Персонализирана сложувалка" data-price="750"><span><strong data-i18n="storybookAddonPuzzle"></strong><b>+750 ден.</b></span></label>
+<label><input type="checkbox" name="addon" value="Персонализирано плико" data-price="250"><span><strong data-i18n="storybookAddonEnvelope"></strong><b>+250 ден.</b></span></label>
+<label><input type="checkbox" name="addon" value="А3 ламиниран постер" data-price="500"><span><strong data-i18n="storybookAddonPoster"></strong><b>+500 ден.</b></span></label>
+<label><input type="checkbox" name="addon" value="3 листа стикери" data-price="300"><span><strong data-i18n="storybookAddonStickers"></strong><b>+300 ден.</b></span></label>
+</div></fieldset>
+<fieldset><legend><span>4</span><span data-i18n="storybookFormPhoto"></span></legend><div class="storybook-form-grid">
+<label class="storybook-field storybook-field-wide"><span data-i18n="storybookPhoto"></span><input id="storybookPhoto" name="photo" type="file" accept="image/jpeg,image/png" required><small data-i18n="storybookPhotoHint"></small></label>
+<label class="storybook-consent"><input name="consent" type="checkbox" required><span data-i18n="storybookConsent"></span></label>
+</div></fieldset>
+<fieldset><legend><span>5</span><span data-i18n="storybookFormContact"></span></legend><div class="storybook-form-grid">
+<label class="storybook-field"><span data-i18n="storybookEmail"></span><input name="email" type="email" autocomplete="email" required></label>
+<label class="storybook-field"><span data-i18n="storybookPhone"></span><input name="phone" type="tel" autocomplete="tel" required></label>
+<label class="storybook-field storybook-field-wide"><span data-i18n="storybookAddress"></span><textarea name="address" rows="2" placeholder=""></textarea></label>
+</div></fieldset>
+<div class="storybook-form-summary"><div><span data-i18n="storybookEstimate"></span><strong id="storybookEstimate">0 ден.</strong><small data-i18n="storybookEstimateNote"></small></div><button class="btn btn-order" id="storybookSubmit" type="submit" data-i18n="storybookSubmit"></button></div>
+<p class="storybook-form-status" id="storybookFormStatus" role="status" aria-live="polite" hidden></p>
+</form></div></section>
+<section class="storybook-faq-section" aria-labelledby="storybookFaqTitle"><div class="wrap"><div class="storybook-faq">
+<div class="storybook-faq-heading"><div class="eyebrow" data-i18n="storybookFaqEyebrow"></div><h2 id="storybookFaqTitle" data-i18n="storybookFaqTitle"></h2></div>
+<div class="storybook-faq-list">
+<details><summary data-i18n="storybookFaqPhotoQ"></summary><p data-i18n="storybookFaqPhotoA"></p></details>
+<details><summary data-i18n="storybookFaqDetailsQ"></summary><p data-i18n="storybookFaqDetailsA"></p></details>
+<details><summary data-i18n="storybookFaqCharacterQ"></summary><p data-i18n="storybookFaqCharacterA"></p></details>
+<details><summary data-i18n="storybookFaqPagesQ"></summary><p data-i18n="storybookFaqPagesA"></p></details>
+<details><summary data-i18n="storybookFaqTimeQ"></summary><p data-i18n="storybookFaqTimeA"></p></details>
+<details><summary data-i18n="storybookFaqPriceQ"></summary><p data-i18n="storybookFaqPriceA"></p></details>
+<details><summary data-i18n="storybookFaqDimensionsQ"></summary><p data-i18n="storybookFaqDimensionsA"></p></details>
+<details><summary data-i18n="storybookFaqPaymentQ"></summary><p data-i18n="storybookFaqPaymentA"></p></details>
+<details><summary data-i18n="storybookFaqDeliveryQ"></summary><p data-i18n="storybookFaqDeliveryA"></p></details>
+</div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><div class="footgrid"><div><a class="brand" href="index.html">FORMIFY<b>3D</b></a><p class="footdesc" data-i18n="footerDesc"></p></div></div><div class="copyright" data-i18n="copy"></div></div></footer>
+<div class="toast" id="toast"></div>
+<script src="products-data.js"></script>
+<script src="index-app.js"></script>
+</body>
+</html>

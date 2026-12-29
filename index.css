@@ -139,7 +139,7 @@ nav a:hover {
 .hero {
     margin-top: 28px;
     display: grid;
-    grid-template-columns: 1.05fr .95fr;
+    grid-template-columns: 1fr 1fr;
     background: #fff;
     border: 1px solid var(--line);
     border-radius: 16px;
@@ -183,12 +183,169 @@ nav a:hover {
     border-left: 1px solid var(--line)
 }
 
-.hlogo img {
+.storybook-teaser-section {
+    padding: 28px 0 8px
+}
+
+.storybook-package-panel {
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: linear-gradient(120deg, #fff1f7, #fff9f0);
+    box-shadow: 0 8px 24px #16182c0a
+}
+
+.storybook-launch {
+    overflow: hidden;
+    margin-bottom: 12px;
+    border: 1px solid #1a0d45;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #c8ff2e, #e8ffb0);
+    color: #1a0d45
+}
+
+.storybook-marquee {
+    overflow: hidden
+}
+
+.storybook-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: storybook-marquee 30s linear infinite
+}
+
+.storybook-marquee-group {
+    display: flex;
+    flex: 0 0 auto
+}
+
+.storybook-marquee-group span {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    white-space: nowrap
+}
+
+.storybook-marquee-group span::after {
+    margin-left: 16px;
+    color: var(--accent);
+    content: "✦"
+}
+
+.storybook-launch:hover .storybook-marquee-track {
+    animation-play-state: paused
+}
+
+@keyframes storybook-marquee {
+    to {
+        transform: translateX(-50%)
+    }
+}
+
+.storybook-packages {
+    min-width: 0
+}
+
+.storybook-packages h3 {
+    margin: 0 0 10px;
+    color: #16182c;
+    font-size: 18px
+}
+
+.storybook-package-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    min-width: 0
+}
+
+.storybook-package {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff
+}
+
+.storybook-package-copy {
+    display: flex;
+    min-height: 145px;
+    flex-direction: column;
+    padding: 11px
+}
+
+.storybook-package-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 8px
+}
+
+.storybook-package-order {
+    flex: 0 0 auto;
+    min-height: 30px;
+    padding: 5px 8px;
+    font-size: 11px;
+    line-height: 1
+}
+
+.storybook-package h4 {
+    margin: 0 0 6px;
+    color: #16182c;
+    font-size: 14px;
+    line-height: 1.3
+}
+
+.storybook-package p {
+    margin: 0;
+    color: #5f6275;
+    font-size: 12px;
+    line-height: 1.4
+}
+
+.storybook-package strong {
+    color: #6b25a8;
+    font-size: 16px;
+    font-weight: 900
+}
+
+.storybook-package img {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
     object-fit: contain;
-    object-position: center
+    border-top: 1px solid var(--line);
+    background: #faf9fc
+}
+
+.storybook-package-panel .storybook-delivery-note {
+    margin: 9px 0 0;
+    color: #5f6275;
+    font-size: 12px;
+    line-height: 1.4
+}
+
+@media(max-width:900px) {
+    .storybook-package-list {
+        grid-template-columns: none;
+        grid-auto-columns: min(27vw, 240px);
+        grid-auto-flow: column;
+        overflow-x: auto;
+        padding: 2px 2px 10px;
+        scroll-snap-type: x mandatory
+    }
+
+    .storybook-package {
+        scroll-snap-align: start
+    }
 }
 
 .trust {
@@ -224,6 +381,14 @@ nav a:hover {
     margin-bottom: 24px;
     padding-bottom: 14px;
     border-bottom: 1px solid var(--line)
+}
+
+.catalog-birthday-download {
+    flex: 0 0 auto;
+    min-height: 40px;
+    margin-bottom: 2px;
+    padding: 9px 14px;
+    font-size: 12px
 }
 
 .eyebrow {
@@ -703,10 +868,6 @@ footer {
         border-bottom: 1px solid var(--line)
     }
 
-    .hlogo img {
-        object-fit: contain
-    }
-
     .htext {
         padding: 28px 24px
     }
@@ -723,6 +884,55 @@ footer {
 @media(max-width:560px) {
     .wrap {
         width: calc(100% - 28px)
+    }
+
+    .stop {
+        align-items: center;
+        flex-wrap: wrap
+    }
+
+    .catalog-birthday-download {
+        min-height: 36px;
+        margin: 0;
+        padding: 8px 10px;
+        font-size: 11px
+    }
+
+    .storybook-package-panel {
+        padding: 10px 12px
+    }
+
+    .storybook-package-order {
+        min-height: 32px;
+        padding: 6px 7px;
+        font-size: 11px
+    }
+
+    .storybook-packages h3 {
+        font-size: 17px
+    }
+
+    .storybook-package-list {
+        grid-auto-columns: min(68vw, 250px);
+        gap: 8px
+    }
+
+    .storybook-package-copy {
+        min-height: 140px;
+        padding: 10px
+    }
+
+    .storybook-marquee-group span {
+        padding: 8px 12px;
+        font-size: 11px
+    }
+
+    .storybook-package h4 {
+        font-size: 13px
+    }
+
+    .storybook-package strong {
+        font-size: 15px
     }
 
     .brand img {
@@ -777,6 +987,38 @@ footer {
     .fab {
         left: 14px;
         right: 14px
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .hero-image-tag i {
+        animation: none
+    }
+
+    .storybook-marquee-track {
+        width: 100%;
+        justify-content: center;
+        animation: none
+    }
+
+    .storybook-marquee-group {
+        display: none
+    }
+
+    .storybook-marquee-group:first-child {
+        display: flex;
+        width: 100%;
+        justify-content: center
+    }
+
+    .storybook-marquee-group:first-child span:not(:first-child) {
+        display: none
+    }
+
+    .storybook-marquee-group:first-child span:first-child {
+        padding: 8px 12px;
+        text-align: center;
+        white-space: normal
     }
 }
 
@@ -1073,6 +1315,20 @@ nav a:hover {
     box-shadow: 0 10px 32px #ff4fa355
 }
 
+.btn-story {
+    background: #6842ad;
+    color: #fff;
+    border: 1.5px solid #a88be5;
+    box-shadow: 0 6px 26px #805abf40
+}
+
+.btn-story:hover {
+    background: #7653ba;
+    color: #fff;
+    border-color: #c0adf0;
+    box-shadow: 0 10px 32px #805abf66
+}
+
 .fab {
     border: 0;
     box-shadow: 0 10px 34px #c8ff2e45
@@ -1089,14 +1345,68 @@ nav a:hover {
 
 .hlogo {
     background: transparent;
-    padding: 18px;
+    position: relative;
+    overflow: hidden;
+    padding: 0;
     border-left: 0
 }
 
-.hlogo img {
-    border-radius: 14px;
+.hlogo > img {
+    display: block;
+    width: 100%;
     height: 100%;
-    box-shadow: 0 18px 50px #0008
+    object-fit: contain;
+    object-position: center
+}
+
+.hero-image-tag {
+    position: absolute;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: calc(100% - 24px);
+    padding: 7px 10px 7px 8px;
+    border: 1px solid #ffffffa8;
+    border-radius: 999px;
+    background: rgba(18, 11, 38, .82);
+    box-shadow: 0 8px 20px #0005;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.2;
+    backdrop-filter: blur(8px)
+}
+
+.hero-image-tag i {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 0 0 #c8ff2e80;
+    animation: hero-tag-pulse 2.2s ease-out infinite
+}
+
+.hero-image-tag-a1 {
+    right: 7%;
+    bottom: 14%
+}
+
+.hero-image-tag-pla {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%)
+}
+
+@keyframes hero-tag-pulse {
+    70% {
+        box-shadow: 0 0 0 7px #c8ff2e00
+    }
+    100% {
+        box-shadow: 0 0 0 7px #c8ff2e00
+    }
 }
 
 .product {
@@ -1238,20 +1548,33 @@ footer {
 @media(max-width:900px) {
     .hlogo {
         aspect-ratio: auto;
-        padding: 14px 14px 0;
+        min-height: 220px;
+        padding: 0;
         border-bottom: 0
     }
 
-    .hlogo img {
-        height: auto;
-        object-fit: contain;
-        object-position: center
-    }
 }
 
 @media(max-width:560px) {
     .brand {
         font-size: 19px
+    }
+
+    .hero-image-tag {
+        gap: 5px;
+        padding: 6px 8px 6px 7px;
+        font-size: 9px
+    }
+
+    .hero-image-tag-a1 {
+        right: 4%;
+        bottom: 9%
+    }
+
+    .hero-image-tag-pla {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%)
     }
 }
 
