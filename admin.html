@@ -62,6 +62,10 @@
             <span class="admin-tab-icon" aria-hidden="true">↕</span>
             <span class="admin-tab-copy"><span class="admin-tab-label">Редослед</span><span class="admin-tab-hint">Подреди го приказот</span></span>
           </button>
+          <button class="admin-tab" id="reviewsTab" type="button" role="tab" aria-selected="false" aria-controls="reviewsPanel" tabindex="-1">
+            <span class="admin-tab-icon" aria-hidden="true">★</span>
+            <span class="admin-tab-copy"><span class="admin-tab-label">Рецензии</span><span class="admin-tab-hint">Внеси и одобри впечатоци</span></span>
+          </button>
         </nav>
       </div>
 
@@ -174,7 +178,7 @@
             <h2>Цени на производи</h2>
             <button class="btn secondary" id="refreshButton" type="button">Освежи листа</button>
           </div>
-          <p class="hint">Внеси цена во денари и зачувај ја. Остави празно за „по договор“; копчето покрај производот служи и за негово криење или бришење.</p>
+          <p class="hint">Внеси цена во денари и зачувај ја. Остави празно за „по договор“. Секој производ може да се избрише; старите производи може и да се сокријат или повторно прикажат.</p>
           <div class="list" id="productList"></div>
           <p class="notice" id="listMessage" role="status" hidden></p>
         </div>
@@ -189,6 +193,113 @@
           <p class="hint">Промени го бројот и зачувај. Помал број значи дека производот ќе се прикаже повисоко во каталогот. За производи со ист број, најновиот се прикажува прв.</p>
           <div class="list" id="orderingProductList"></div>
           <p class="notice" id="orderingMessage" role="status" hidden></p>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="reviewsPanel" role="tabpanel" aria-labelledby="reviewsTab" tabindex="0" hidden>
+        <div class="panel">
+          <h2 id="reviewFormTitle">Додај рецензија</h2>
+          <p class="hint">Објавувај само рецензии со согласност за јавно прикажување. Профилната слика не е задолжителна — на сајтот се прикажува иницијалот.</p>
+          <form id="reviewForm">
+            <input id="reviewId" name="id" type="hidden">
+            <div class="grid">
+              <div class="field">
+                <label for="reviewName">Име за прикажување</label>
+                <input id="reviewName" name="display_name" required maxlength="80">
+              </div>
+              <div class="field">
+                <label for="reviewInstagram">Instagram username (без @, незадолжително)</label>
+                <input id="reviewInstagram" name="instagram_username" maxlength="30" pattern="[A-Za-z0-9._]{1,30}" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="reviewDate">Датум на рецензијата</label>
+                <input id="reviewDate" name="review_date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="reviewRating">Оценка</label>
+                <select id="reviewRating" name="rating" required>
+                  <option value="5">5 / 5</option>
+                  <option value="4">4 / 5</option>
+                  <option value="3">3 / 5</option>
+                  <option value="2">2 / 5</option>
+                  <option value="1">1 / 5</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="reviewProductMk">Купен производ</label>
+                <input id="reviewProductMk" name="product_name_mk" required maxlength="120">
+              </div>
+              <div class="field">
+                <label for="reviewColorMk">Боја (незадолжително)</label>
+                <input id="reviewColorMk" name="product_color_mk" maxlength="60">
+              </div>
+              <div class="field">
+                <label for="reviewCityMk">Град (незадолжително)</label>
+                <input id="reviewCityMk" name="city_mk" maxlength="80">
+              </div>
+              <div class="field full">
+                <label for="reviewTextMk">Текст на рецензијата — оригинал</label>
+                <textarea id="reviewTextMk" name="review_text_mk" required maxlength="2000"></textarea>
+              </div>
+              <div class="field full">
+                <details class="review-translations">
+                  <summary>Незадолжителни преводи за англиски и албански</summary>
+                  <div class="grid">
+                    <div class="field">
+                      <label for="reviewProductEn">Product name — English</label>
+                      <input id="reviewProductEn" name="product_name_en" maxlength="120">
+                    </div>
+                    <div class="field">
+                      <label for="reviewProductSq">Emri i produktit — shqip</label>
+                      <input id="reviewProductSq" name="product_name_sq" maxlength="120">
+                    </div>
+                    <div class="field">
+                      <label for="reviewColorEn">Color — English</label>
+                      <input id="reviewColorEn" name="product_color_en" maxlength="60">
+                    </div>
+                    <div class="field">
+                      <label for="reviewColorSq">Ngjyra — shqip</label>
+                      <input id="reviewColorSq" name="product_color_sq" maxlength="60">
+                    </div>
+                    <div class="field">
+                      <label for="reviewCityEn">City — English</label>
+                      <input id="reviewCityEn" name="city_en" maxlength="80">
+                    </div>
+                    <div class="field">
+                      <label for="reviewCitySq">Qyteti — shqip</label>
+                      <input id="reviewCitySq" name="city_sq" maxlength="80">
+                    </div>
+                    <div class="field">
+                      <label for="reviewTextEn">Review translation — English</label>
+                      <textarea id="reviewTextEn" name="review_text_en" maxlength="2000"></textarea>
+                    </div>
+                    <div class="field">
+                      <label for="reviewTextSq">Përkthimi i recensionit — shqip</label>
+                      <textarea id="reviewTextSq" name="review_text_sq" maxlength="2000"></textarea>
+                    </div>
+                  </div>
+                </details>
+              </div>
+              <div class="field full review-publish-options">
+                <label><input id="reviewConsent" name="consent_to_publish" type="checkbox" required> Потврдувам дека купувачот се согласил рецензијата и наведените податоци да бидат објавени.</label>
+                <label><input id="reviewPublish" name="is_published" type="checkbox"> Објави ја веднаш на сајтот</label>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn secondary" id="cancelReviewEdit" type="button" hidden>Откажи уредување</button>
+              <button class="btn" id="saveReviewButton" type="submit">Зачувај рецензија</button>
+            </div>
+            <p class="notice" id="reviewFormMessage" role="status" hidden></p>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="list-head">
+            <h2>Внесени рецензии</h2>
+            <button class="btn secondary" id="refreshReviewsButton" type="button">Освежи листа</button>
+          </div>
+          <p class="hint">Необјавените рецензии се видливи само во Admin. Само објавените рецензии со потврдена согласност се прикажуваат на јавниот сајт.</p>
+          <div class="list" id="reviewList"></div>
+          <p class="notice" id="reviewListMessage" role="status" hidden></p>
         </div>
       </section>
     </section>

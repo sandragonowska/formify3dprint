@@ -10,13 +10,15 @@ const LANGS = ["mk", "en", "sq"];
 /* ===== ПРЕВОДИ / TRANSLATIONS ===== */
 const T = {
   mk: {
-    title: "Formify 3D — 3D производи и подароци",
-    desc: "Formify 3D – персонализирани 3D производи и подароци. Избери и нарачај преку WhatsApp, Viber или Instagram. Испорака низ Македонија.",
+    title: "3D печатење и персонализирани подароци | Formify 3D",
+    desc: "3D печатење во Македонија, персонализирани сликовници, аудиокниги, анимации и подароци. Изработка по нарачка и достава низ Македонија.",
     navGuide: "Услуги",
     nav2: "Категории",
     nav3: "Каталог",
     navHome: "Почетна",
     navStoryStudio: "Story Studio",
+    navReviews: "Рецензии",
+    reviewQuickLink: "· Види рецензии",
     order: "Нарачај",
     fab: "💬 Нарачај",
     heroEye: "3D печатење · Сликовници · Анимации · Македонија",
@@ -39,9 +41,8 @@ const T = {
     t2: "Испорака низ Македонија",
     t3: "Нарачка за 1 минута",
     storybookLaunch: "НОВО НА FORMIFY 3D · ПЕРСОНАЛИЗИРАНИ СЛИКОВНИЦИ",
-    storybookPageTitle: "Story Studio — персонализирани сликовници | Formify 3D",
-    storybookPageDesc: "Создај персонализирана сликовница во која твоето дете е херој. Избери пакет и дознај како ја создаваме приказната.",
-    storybookOrderMessage: "Здраво Formify 3D! Сакам да нарачам пакет: {name}.\nЦена: {price}.\nВе молам потврдете достапност и испорака.",
+    storybookPageTitle: "Персонализирани сликовници и анимации | Formify 3D",
+    storybookPageDesc: "Персонализирани сликовници со детето како главен лик, македонски аудиокниги и анимации. 3D винил фигури и уникатни персонализирани подароци од Formify 3D.",
     storybookPackagesTitle: "Пакети и цени",
     storybookPackageBookTitle: "Персонализирана сликовница",
     storybookPackageBookText: "Печатена книга со тврд повез и приказна со детето како лик.",
@@ -146,6 +147,32 @@ const T = {
     catH: "Категории",
     allEye: "Full catalog",
     allH: "Сите производи",
+    customerReviewsEyebrow: "Искуства од купувачи",
+    customerReviewsTitle: "Што велат купувачите",
+    customerReviewsSubtitle: "Реални искуства од персонализирани 3D подароци, изработени и испорачани низ Македонија.",
+    customerReviewsBadge: "{average} · {count} рецензии",
+    customerReviewsLoadError: "Рецензиите не можеа да се освежат. Прикажани се претходно внесените впечатоци.",
+    customerReviewRating: "Оценка: {rating} од 5",
+    customerReview1Text: "Сликата на светло изгледа многу чисто и детално — подарокот помина одлично, а стигна точно како што се договоривме.",
+    customerReview1Product: "Lithophane слика",
+    customerReview1Color: "Бела",
+    customerReview1Initial: "В",
+    customerReview1Name: "Владимир",
+    customerReview1Date: "15.12.2026",
+    customerReview1City: "Скопје",
+    customerReview2Text: "Името излезе прецизно, без груби рабови, и бојата е иста како на сликите. Нарачката преку Viber траеше буквално минута.",
+    customerReview2Product: "Персонализирано кутивче за накит",
+    customerReview2Color: "Розова",
+    customerReview2Initial: "Н",
+    customerReview2Name: "Николче",
+    customerReview2Date: "05.12.2026",
+    customerReview2City: "Битола",
+    customerReview3Text: "Приврзоците и таговите со имињата на ќерките излегоа преубави, многу убаво изработени. Од новогодишните елки и ѕвончиња сме презадоволни — сè е толку прецизно, а плус нè изненадивте и со подарок. Фала ви многу!",
+    customerReview3Product: "Приврзоци, тагови, елки и ѕвончиња",
+    customerReview3Initial: "Д",
+    customerReview3Name: "Далибор",
+    customerReview3Date: "17.12.2026",
+    customerReview3City: "Скопје",
     search: "Пребарај производ...",
     all: "Сите",
     catalogError: "Не можевме да ги вчитаме новите производи од серверот:",
@@ -173,13 +200,15 @@ const T = {
     msgEnd: " Ве молам потврдете достапност и испорака."
   },
   en: {
-    title: "Formify 3D — 3D products & gifts",
-    desc: "Formify 3D – personalized 3D-printed products and gifts. Pick and order via WhatsApp, Viber or Instagram. Delivery across North Macedonia.",
+    title: "3D printing & personalized gifts | Formify 3D",
+    desc: "3D printing in North Macedonia, personalized storybooks, audiobooks, animations and gifts. Made to order and delivered across North Macedonia.",
     navGuide: "Services",
     nav2: "Categories",
     nav3: "Catalog",
     navHome: "Home",
     navStoryStudio: "Story Studio",
+    navReviews: "Reviews",
+    reviewQuickLink: "· Read reviews",
     order: "Order",
     fab: "💬 Order",
     heroEye: "3D printing · Storybooks · Animation · North Macedonia",
@@ -202,9 +231,8 @@ const T = {
     t2: "Delivery across North Macedonia",
     t3: "Order in 1 minute",
     storybookLaunch: "NEW ON FORMIFY 3D · PERSONALIZED STORYBOOKS",
-    storybookPageTitle: "Story Studio — personalized storybooks | Formify 3D",
-    storybookPageDesc: "Create a personalized storybook starring your child. Explore the packages and see how we make each story.",
-    storybookOrderMessage: "Hello Formify 3D! I'd like to order the package: {name}.\nPrice: {price}.\nPlease confirm availability and delivery.",
+    storybookPageTitle: "Personalized storybooks & animations | Formify 3D",
+    storybookPageDesc: "Personalized storybooks starring your child, Macedonian audiobooks and animations. 3D vinyl figures and unique personalized gifts from Formify 3D.",
     storybookPackagesTitle: "Packages & prices",
     storybookPackageBookTitle: "Personalized storybook",
     storybookPackageBookText: "Printed hardcover book with a story starring your child.",
@@ -309,6 +337,32 @@ const T = {
     catH: "Categories",
     allEye: "Full catalog",
     allH: "All products",
+    customerReviewsEyebrow: "Customer experiences",
+    customerReviewsTitle: "What customers say",
+    customerReviewsSubtitle: "Real experiences with personalized 3D gifts, made and delivered across North Macedonia.",
+    customerReviewsBadge: "{average} · {count} reviews",
+    customerReviewsLoadError: "Reviews could not be refreshed. Previously added reviews are still shown.",
+    customerReviewRating: "Rating: {rating} out of 5",
+    customerReview1Text: "The image looks crisp and detailed when lit — it made a wonderful gift and arrived exactly as agreed.",
+    customerReview1Product: "Lithophane light picture",
+    customerReview1Color: "White",
+    customerReview1Initial: "V",
+    customerReview1Name: "Vladimir",
+    customerReview1Date: "15.12.2026",
+    customerReview1City: "Skopje",
+    customerReview2Text: "The name came out precise, without rough edges, and the color matches the photos. Ordering through Viber literally took a minute.",
+    customerReview2Product: "Personalized jewelry box",
+    customerReview2Color: "Pink",
+    customerReview2Initial: "N",
+    customerReview2Name: "Nikolche",
+    customerReview2Date: "05.12.2026",
+    customerReview2City: "Bitola",
+    customerReview3Text: "The keychains and tags with our daughters' names turned out beautiful and were very nicely made. We are delighted with the Christmas trees and bells — everything is so precise, and you even surprised us with a gift. Thank you so much!",
+    customerReview3Product: "Name keychains, tags, trees & bells",
+    customerReview3Initial: "D",
+    customerReview3Name: "Dalibor",
+    customerReview3Date: "17.12.2026",
+    customerReview3City: "Skopje",
     search: "Search products...",
     all: "All",
     catalogError: "Could not load new products from the server:",
@@ -336,13 +390,15 @@ const T = {
     msgEnd: " Please confirm availability and delivery."
   },
   sq: {
-    title: "Formify 3D — produkte dhe dhurata 3D",
-    desc: "Formify 3D – produkte dhe dhurata 3D të personalizuara. Zgjidh dhe porosit përmes WhatsApp, Viber ose Instagram. Dërgesë në të gjithë Maqedoninë.",
+    title: "Printim 3D dhe dhurata të personalizuara | Formify 3D",
+    desc: "Printim 3D në Maqedoninë e Veriut, libra të personalizuar për fëmijë, audiolibra, animacione dhe dhurata. Punime me porosi dhe dërgesë në gjithë vendin.",
     navGuide: "Shërbime",
     nav2: "Kategoritë",
     nav3: "Katalogu",
     navHome: "Kryefaqja",
     navStoryStudio: "Story Studio",
+    navReviews: "Vlerësime",
+    reviewQuickLink: "· Shiko vlerësimet",
     order: "Porosit",
     fab: "💬 Porosit",
     heroEye: "Printim 3D · Libra për fëmijë · Animacione · Maqedoni",
@@ -365,9 +421,8 @@ const T = {
     t2: "Dërgesë në të gjithë Maqedoninë",
     t3: "Porosi për 1 minutë",
     storybookLaunch: "E RE NË FORMIFY 3D · LIBRA TË PERSONALIZUAR",
-    storybookPageTitle: "Story Studio — libra të personalizuar | Formify 3D",
-    storybookPageDesc: "Krijo një libër të personalizuar ku fëmija yt është heroi. Shiko paketat dhe mënyrën si krijojmë çdo histori.",
-    storybookOrderMessage: "Përshëndetje Formify 3D! Dua të porosis paketën: {name}.\nÇmimi: {price}.\nJu lutem konfirmoni disponueshmërinë dhe dërgesën.",
+    storybookPageTitle: "Libra të personalizuar dhe animacione | Formify 3D",
+    storybookPageDesc: "Libra të personalizuar ku fëmija yt është personazhi kryesor, audiolibra në maqedonisht dhe animacione. Figura 3D vinyl dhe dhurata unike të personalizuara nga Formify 3D.",
     storybookPackagesTitle: "Paketat dhe çmimet",
     storybookPackageBookTitle: "Libër i personalizuar",
     storybookPackageBookText: "Libër i shtypur me kopertinë të fortë, ku fëmija është personazhi kryesor.",
@@ -472,6 +527,32 @@ const T = {
     catH: "Kategoritë",
     allEye: "Katalogu i plotë",
     allH: "Të gjitha produktet",
+    customerReviewsEyebrow: "Përvoja të klientëve",
+    customerReviewsTitle: "Çfarë thonë klientët",
+    customerReviewsSubtitle: "Përvoja reale me dhurata 3D të personalizuara, të punuara dhe të dërguara në gjithë Maqedoninë e Veriut.",
+    customerReviewsBadge: "{average} · {count} vlerësime",
+    customerReviewsLoadError: "Vlerësimet nuk mund të rifreskohen. Po shfaqen përshtypjet e shtuara më parë.",
+    customerReviewRating: "Vlerësimi: {rating} nga 5",
+    customerReview1Text: "Kur ndriçohet, fotografia duket shumë e pastër dhe me detaje — dhurata u prit shumë mirë dhe mbërriti pikërisht siç ramë dakord.",
+    customerReview1Product: "Fotografi Lithophane",
+    customerReview1Color: "E bardhë",
+    customerReview1Initial: "V",
+    customerReview1Name: "Vladimir",
+    customerReview1Date: "15.12.2026",
+    customerReview1City: "Shkup",
+    customerReview2Text: "Emri doli i saktë, pa skaje të ashpra, dhe ngjyra është si në fotografi. Porosia përmes Viber zgjati fjalë për fjalë një minutë.",
+    customerReview2Product: "Kuti bizhuterish e personalizuar",
+    customerReview2Color: "Rozë",
+    customerReview2Initial: "N",
+    customerReview2Name: "Nikolche",
+    customerReview2Date: "05.12.2026",
+    customerReview2City: "Manastir",
+    customerReview3Text: "Varëset dhe etiketat me emrat e vajzave dolën shumë të bukura dhe të punuara me shumë kujdes. Jemi shumë të kënaqur me bredhat e Vitit të Ri dhe këmbanat — gjithçka është kaq e saktë, dhe na surprizuat edhe me një dhuratë. Ju faleminderit shumë!",
+    customerReview3Product: "Varëse me emra, etiketa, bredha dhe këmbana",
+    customerReview3Initial: "D",
+    customerReview3Name: "Dalibor",
+    customerReview3Date: "17.12.2026",
+    customerReview3City: "Shkup",
     search: "Kërko produkt...",
     all: "Të gjitha",
     catalogError: "Produktet e reja nuk mund të ngarkoheshin nga serveri:",
@@ -609,6 +690,7 @@ const staticProducts = window.FORMIFY_STATIC_PRODUCTS.map((product, index) => ({
 let products = [];
 let liveSupabaseClient = null;
 let catalogLoading = true;
+let liveCustomerReviews = null;
 /* ===== КОД / CODE ===== */
 const $ = id => document.getElementById(id);
 let lang = "mk";
@@ -751,6 +833,145 @@ async function initializeLiveCatalog() {
     catalogLoading = false;
     renderCatalog();
     showCatalogError(error)
+  }
+}
+
+function updateCustomerReviewSummary(ratings) {
+  const count = ratings.length;
+  const average = count
+    ? (ratings.reduce((sum, rating) => sum + rating, 0) / count).toFixed(1)
+    : "0.0";
+  const averageLabel = `${average}/5`;
+  const summary = t("customerReviewsBadge")
+    .replace("{average}", averageLabel)
+    .replace("{count}", String(count));
+  document.querySelectorAll("[data-review-average]").forEach(element => {
+    element.textContent = averageLabel;
+  });
+  document.querySelectorAll("[data-review-summary]").forEach(element => {
+    element.textContent = summary;
+  });
+}
+
+function renderCustomerReviews(reviews) {
+  const section = $("recenzii");
+  const grid = $("customerReviewGrid");
+  const navLinks = document.querySelectorAll(".nav-reviews, .review-quick-link");
+  const status = $("customerReviewStatus");
+  updateCustomerReviewSummary(reviews.map(review => Number(review.rating)));
+  if (!reviews.length) {
+    section.hidden = true;
+    navLinks.forEach(link => link.hidden = true);
+    grid.replaceChildren();
+    return;
+  }
+
+  section.hidden = false;
+  navLinks.forEach(link => link.hidden = false);
+  status.hidden = true;
+  grid.replaceChildren(...reviews.map(review => {
+    const card = document.createElement("article");
+    card.className = "customer-review-card";
+
+    const header = document.createElement("header");
+    header.className = "customer-review-header";
+    const avatar = document.createElement("span");
+    avatar.className = "customer-review-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    const avatarInitial = document.createElement("span");
+    avatarInitial.textContent = String(review.display_name || "?").trim().slice(0, 1).toLocaleUpperCase(lang);
+    avatar.append(avatarInitial);
+
+    const profile = document.createElement("div");
+    profile.className = "customer-review-profile";
+    const name = document.createElement("strong");
+    name.textContent = review.display_name;
+    profile.append(name);
+    const instagramUsername = String(review.instagram_username || "").trim().replace(/^@/, "");
+    if (/^[A-Za-z0-9._]{1,30}$/.test(instagramUsername)) {
+      const handle = document.createElement("a");
+      handle.className = "customer-review-handle";
+      handle.href = `https://www.instagram.com/${encodeURIComponent(instagramUsername)}/`;
+      handle.target = "_blank";
+      handle.rel = "noopener noreferrer";
+      handle.textContent = `@${instagramUsername}`;
+      profile.append(handle);
+    }
+
+    const rawDate = String(review.review_date || "");
+    const dateParts = rawDate.split("-");
+    const reviewDate = document.createElement("time");
+    reviewDate.className = "customer-review-date";
+    reviewDate.dateTime = rawDate;
+    reviewDate.textContent = dateParts.length === 3 ? `${dateParts[2]}.${dateParts[1]}.${dateParts[0]}` : rawDate;
+    header.append(avatar, profile, reviewDate);
+
+    const rating = Number(review.rating);
+    const ratingDisplay = document.createElement("div");
+    ratingDisplay.className = "customer-review-rating";
+    ratingDisplay.setAttribute("role", "img");
+    ratingDisplay.setAttribute("aria-label", t("customerReviewRating").replace("{rating}", String(rating)));
+    const stars = document.createElement("span");
+    stars.setAttribute("aria-hidden", "true");
+    stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
+    const ratingText = document.createElement("span");
+    ratingText.setAttribute("aria-hidden", "true");
+    ratingText.textContent = `${rating}/5`;
+    ratingDisplay.append(stars, ratingText);
+
+    const quote = document.createElement("blockquote");
+    const quoteText = document.createElement("p");
+    quoteText.textContent = review[`review_text_${lang}`] || review.review_text_mk;
+    quote.append(quoteText);
+
+    const purchase = document.createElement("div");
+    purchase.className = "customer-review-purchase";
+    const productName = document.createElement("strong");
+    productName.textContent = review[`product_name_${lang}`] || review.product_name_mk;
+    purchase.append(productName);
+    const productColor = review[`product_color_${lang}`] || review.product_color_mk;
+    if (productColor) {
+      const color = document.createElement("span");
+      color.textContent = productColor;
+      purchase.append(color);
+    }
+
+    card.append(header, ratingDisplay, quote, purchase);
+    const cityName = review[`city_${lang}`] || review.city_mk;
+    if (cityName) {
+      const author = document.createElement("div");
+      author.className = "customer-review-author";
+      const city = document.createElement("span");
+      city.textContent = cityName;
+      author.append(city);
+      card.append(author);
+    }
+    return card;
+  }));
+}
+
+async function initializeCustomerReviews() {
+  try {
+    const supabaseClient = window.createFormifySupabaseClient();
+    if (!supabaseClient) return;
+
+    const { data, error } = await supabaseClient
+      .from("customer_reviews")
+      .select("display_name, instagram_username, rating, review_date, review_text_mk, review_text_en, review_text_sq, product_name_mk, product_name_en, product_name_sq, product_color_mk, product_color_en, product_color_sq, city_mk, city_en, city_sq")
+      .eq("is_published", true)
+      .eq("consent_to_publish", true)
+      .order("review_date", { ascending: false })
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+
+    liveCustomerReviews = data || [];
+    renderCustomerReviews(liveCustomerReviews);
+  } catch (error) {
+    console.error("Could not load published customer reviews:", error);
+    const status = $("customerReviewStatus");
+    status.dataset.i18n = "customerReviewsLoadError";
+    status.textContent = t("customerReviewsLoadError");
+    status.hidden = false;
   }
 }
 
@@ -1047,9 +1268,20 @@ function apply() {
   document.title = t(isStoryStudioPage ? "storybookPageTitle" : "title");
   const metaDesc = $("metaDesc");
   if (metaDesc) metaDesc.content = t(isStoryStudioPage ? "storybookPageDesc" : "desc");
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) ogTitle.content = document.title;
+  const ogDescription = document.querySelector('meta[property="og:description"]');
+  if (ogDescription) ogDescription.content = t(isStoryStudioPage ? "storybookPageDesc" : "desc");
   document.querySelectorAll("[data-i18n]").forEach(e => e.textContent = t(e.dataset.i18n));
   document.querySelectorAll("[data-i18n-ph]").forEach(e => e.placeholder = t(e.dataset.i18nPh));
-  document.querySelectorAll("[data-i18n-aria]").forEach(e => e.setAttribute("aria-label", t(e.dataset.i18nAria)));
+  document.querySelectorAll("[data-i18n-aria]").forEach(e => {
+    let label = t(e.dataset.i18nAria);
+    if (label.includes("{rating}")) {
+      const rating = e.querySelector(".customer-review-rating span:last-child")?.textContent.split("/")[0] || "5";
+      label = label.replace("{rating}", rating);
+    }
+    e.setAttribute("aria-label", label);
+  });
   const color = $("color");
   if (color) color.innerHTML = t("colors").map(c => `<option>${c}</option>`).join("");
   const languagePicker = $("lang");
@@ -1059,7 +1291,15 @@ function apply() {
   $("guideLightboxNext")?.setAttribute("aria-label", t("guideNext"));
   if ($("guideStrip")) renderOrderGuide();
   if ($("filters")) renderFilters();
-  if ($("products")) renderCatalog()
+  if ($("products")) renderCatalog();
+  if (liveCustomerReviews !== null) {
+    renderCustomerReviews(liveCustomerReviews);
+  } else if ($("customerReviewGrid")) {
+    const ratings = [...document.querySelectorAll(".customer-review-rating span:last-child")]
+      .map(element => Number(element.textContent.split("/")[0]))
+      .filter(Number.isFinite);
+    updateCustomerReviewSummary(ratings);
+  }
 }
 document.querySelectorAll("[data-order]").forEach(a => a.addEventListener("click", event => {
   event.preventDefault();
@@ -1101,7 +1341,7 @@ if (guideLightbox) {
   })
 }
 document.addEventListener("click", event => {
-  const target = event.target.closest("[data-guide-open], [data-guide-lightbox-prev], [data-guide-lightbox-next], [data-guide-lightbox-close], [data-action], [data-open-product], [data-order-product], [data-storybook-order], [data-filter], [data-language], [data-send-channel]");
+  const target = event.target.closest("[data-guide-open], [data-guide-lightbox-prev], [data-guide-lightbox-next], [data-guide-lightbox-close], [data-action], [data-open-product], [data-order-product], [data-filter], [data-language], [data-send-channel]");
   if (!target) return;
 
   if (target.dataset.guideOpen !== undefined) openGuideLightbox(Number(target.dataset.guideOpen), target);
@@ -1113,15 +1353,6 @@ document.addEventListener("click", event => {
   else if (target.dataset.action === "order-selected") orderProduct(selected, $("color").value, $("note").value);
   else if (target.dataset.openProduct !== undefined) openProduct(Number(target.dataset.openProduct));
   else if (target.dataset.orderProduct !== undefined) orderProduct(products[Number(target.dataset.orderProduct)]);
-  else if (target.hasAttribute("data-storybook-order")) {
-    const packageCard = target.closest(".storybook-package");
-    const packageName = packageCard.querySelector("h4").textContent.trim();
-    const packagePrice = packageCard.querySelector("strong").textContent.trim();
-    const message = t("storybookOrderMessage")
-      .replace("{name}", packageName)
-      .replace("{price}", packagePrice);
-    pick(message)
-  }
   else if (target.dataset.filter !== undefined) setFilter(target.dataset.filter);
   else if (target.dataset.language) setLang(target.dataset.language);
   else if (target.dataset.sendChannel) sendOrder(target.dataset.sendChannel);
@@ -1148,3 +1379,4 @@ if (storybookOrderForm) {
   updateStorybookEstimate()
 }
 if ($("products")) initializeLiveCatalog();
+if ($("customerReviewGrid")) initializeCustomerReviews();

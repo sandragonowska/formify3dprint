@@ -4,6 +4,7 @@ const $ = id => document.getElementById(id);
     const configNotice = $("configNotice");
     let supabaseClient = null;
     let previewUrl = null;
+    let editingReviewId = null;
     let categories = Array.from($("category").options, option => ({
       id: option.value,
       name_mk: option.textContent,
@@ -124,17 +125,24 @@ const $ = id => document.getElementById(id);
         info.append(title, description, priceEdit);
         row.append(info);
 
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+        if (product.legacy_key) {
+          const toggle = document.createElement("button");
+          toggle.className = "toggle-product";
+          toggle.type = "button";
+          toggle.textContent = product.is_active ? "Сокриј" : "Прикажи";
+          toggle.addEventListener("click", () => toggleLegacyProduct(product, toggle));
+          actions.append(toggle);
+        }
         const remove = document.createElement("button");
         remove.className = "delete";
         remove.type = "button";
-        if (product.legacy_key) {
-          remove.textContent = product.is_active ? "Сокриј" : "Прикажи";
-          remove.addEventListener("click", () => toggleLegacyProduct(product, remove));
-        } else {
-          remove.textContent = "Избриши";
-          remove.addEventListener("click", () => deleteProduct(product, remove));
-        }
-        row.append(remove);
+        remove.textContent = "Избриши";
+        remove.setAttribute("aria-label", `Избриши производ ${product.name_mk}`);
+        remove.addEventListener("click", () => deleteProduct(product, remove));
+        actions.append(remove);
+        row.append(actions);
         list.append(row);
 
         if (product.is_active === true) {
@@ -191,6 +199,157 @@ const $ = id => document.getElementById(id);
         empty.className = "hint";
         empty.textContent = "Нема активни производи за уредување на редоследот.";
         orderingList.append(empty);
+      }
+    }
+
+    async function loadReviews() {
+      showMessage($("reviewListMessage"), "");
+      const { data, error } = await supabaseClient
+        .from("customer_reviews")
+        .select("*")
+        .order("is_published", { ascending: true })
+        .order("review_date", { ascending: false })
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+
+      const list = $("reviewList");
+      list.replaceChildren();
+      if (!data.length) {
+        const empty = document.createElement("p");
+        empty.className = "hint";
+        empty.textContent = "Сè уште нема внесени рецензии.";
+        list.append(empty);
+        return;
+      }
+
+      for (const review of data) {
+        const row = document.createElement("article");
+        row.className = "review-admin-item";
+
+        const info = document.createElement("div");
+        const title = document.createElement("p");
+        title.className = "item-title";
+        title.textContent = `${review.display_name}${review.instagram_username ? ` · @${review.instagram_username}` : ""}`;
+        const detail = document.createElement("p");
+        detail.className = "item-info";
+        const date = String(review.review_date || "").split("-").reverse().join(".");
+        detail.textContent = `${review.product_name_mk}${review.product_color_mk ? ` · ${review.product_color_mk}` : ""}${review.city_mk ? ` · ${review.city_mk}` : ""} · ${date} · ${review.rating}/5`;
+        const quote = document.createElement("p");
+        quote.className = "review-admin-quote";
+        quote.textContent = review.review_text_mk;
+        const status = document.createElement("span");
+        status.className = `review-admin-status${review.is_published ? " published" : ""}`;
+        status.textContent = review.is_published ? "Објавена" : "Нацрт";
+        info.append(title, detail, quote, status);
+
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+        const edit = document.createElement("button");
+        edit.className = "toggle-product";
+        edit.type = "button";
+        edit.textContent = "Уреди";
+        edit.addEventListener("click", () => editReview(review));
+        const toggle = document.createElement("button");
+        toggle.className = "toggle-product";
+        toggle.type = "button";
+        toggle.textContent = review.is_published ? "Сокри" : "Објави";
+        toggle.addEventListener("click", () => toggleReviewPublication(review, toggle));
+        const remove = document.createElement("button");
+        remove.className = "delete";
+        remove.type = "button";
+        remove.textContent = "Избриши";
+        remove.addEventListener("click", () => deleteReview(review, remove));
+        actions.append(edit, toggle, remove);
+
+        row.append(info, actions);
+        list.append(row);
+      }
+    }
+
+    function setReviewFormMode(isEditing) {
+      $("reviewFormTitle").textContent = isEditing ? "Уреди рецензија" : "Додај рецензија";
+      $("saveReviewButton").textContent = isEditing ? "Зачувај промени" : "Зачувај рецензија";
+      $("cancelReviewEdit").hidden = !isEditing;
+    }
+
+    function resetReviewForm() {
+      $("reviewForm").reset();
+      $("reviewId").value = "";
+      const localDate = new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
+        .toISOString()
+        .slice(0, 10);
+      $("reviewDate").value = localDate;
+      editingReviewId = null;
+      setReviewFormMode(false);
+    }
+
+    function editReview(review) {
+      editingReviewId = review.id;
+      $("reviewId").value = review.id;
+      $("reviewName").value = review.display_name || "";
+      $("reviewInstagram").value = review.instagram_username || "";
+      $("reviewDate").value = review.review_date || "";
+      $("reviewRating").value = String(review.rating || 5);
+      $("reviewProductMk").value = review.product_name_mk || "";
+      $("reviewProductEn").value = review.product_name_en || "";
+      $("reviewProductSq").value = review.product_name_sq || "";
+      $("reviewColorMk").value = review.product_color_mk || "";
+      $("reviewColorEn").value = review.product_color_en || "";
+      $("reviewColorSq").value = review.product_color_sq || "";
+      $("reviewCityMk").value = review.city_mk || "";
+      $("reviewCityEn").value = review.city_en || "";
+      $("reviewCitySq").value = review.city_sq || "";
+      $("reviewTextMk").value = review.review_text_mk || "";
+      $("reviewTextEn").value = review.review_text_en || "";
+      $("reviewTextSq").value = review.review_text_sq || "";
+      $("reviewConsent").checked = review.consent_to_publish === true;
+      $("reviewPublish").checked = review.is_published === true;
+      setReviewFormMode(true);
+      showMessage($("reviewFormMessage"), "");
+      $("reviewForm").scrollIntoView({ behavior: "smooth", block: "start" });
+      $("reviewName").focus({ preventScroll: true });
+    }
+
+    async function toggleReviewPublication(review, button) {
+      const publish = !review.is_published;
+      if (publish && !review.consent_to_publish) {
+        showMessage($("reviewListMessage"), "Потврди согласност пред да ја објавиш рецензијата.", "error");
+        return;
+      }
+
+      button.disabled = true;
+      showMessage($("reviewListMessage"), "");
+      try {
+        const { error } = await supabaseClient
+          .from("customer_reviews")
+          .update({ is_published: publish })
+          .eq("id", review.id);
+        if (error) throw error;
+        await loadReviews();
+        showMessage($("reviewListMessage"), publish ? "Рецензијата е објавена." : "Рецензијата е сокриена.", "success");
+      } catch (error) {
+        showMessage($("reviewListMessage"), error.message || String(error), "error");
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function deleteReview(review, button) {
+      if (!window.confirm(`Дали сигурно сакаш да ја избришеш рецензијата од ${review.display_name}?`)) return;
+      button.disabled = true;
+      showMessage($("reviewListMessage"), "");
+      try {
+        const { error } = await supabaseClient
+          .from("customer_reviews")
+          .delete()
+          .eq("id", review.id);
+        if (error) throw error;
+        await loadReviews();
+        showMessage($("reviewListMessage"), "Рецензијата е избришана.", "success");
+      } catch (error) {
+        showMessage($("reviewListMessage"), error.message || String(error), "error");
+      } finally {
+        button.disabled = false;
       }
     }
 
@@ -263,7 +422,7 @@ const $ = id => document.getElementById(id);
     }
 
     async function deleteProduct(product, button) {
-      if (!window.confirm(`Да се избрише „${product.name_mk}“?`)) return;
+      if (!window.confirm(`Да се избрише трајно производот „${product.name_mk}“? Оваа постапка не може да се врати.`)) return;
       button.disabled = true;
       try {
         const imagePath = window.getFormifyProductImageStoragePath(product.image_path);
@@ -309,6 +468,15 @@ const $ = id => document.getElementById(id);
         await loadProducts();
       } catch (error) {
         showMessage($("listMessage"), error.message || String(error), "error");
+      }
+      try {
+        await loadReviews();
+      } catch (error) {
+        showMessage(
+          $("reviewListMessage"),
+          `Неуспешно вчитување рецензии. Провери дали е извршен supabase-reviews-migration.sql: ${error.message || String(error)}`,
+          "error"
+        );
       }
     }
 
@@ -382,6 +550,94 @@ const $ = id => document.getElementById(id);
         event.preventDefault();
         activateAdminTab(adminTabs[nextIndex], true);
       });
+    });
+
+    $("refreshReviewsButton").addEventListener("click", async () => {
+      try {
+        await loadReviews();
+      } catch (error) {
+        showMessage($("reviewListMessage"), error.message || String(error), "error");
+      }
+    });
+
+    $("cancelReviewEdit").addEventListener("click", () => {
+      resetReviewForm();
+      showMessage($("reviewFormMessage"), "");
+    });
+
+    $("reviewForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = $("saveReviewButton");
+      const formData = new FormData(form);
+      const instagramUsername = String(formData.get("instagram_username") || "")
+        .trim()
+        .replace(/^@/, "")
+        .toLowerCase();
+      const rating = Number(formData.get("rating"));
+      const consentToPublish = $("reviewConsent").checked;
+      const isPublished = $("reviewPublish").checked;
+      const optionalValue = name => String(formData.get(name) || "").trim() || null;
+
+      if (instagramUsername && !/^[a-z0-9._]{1,30}$/.test(instagramUsername)) {
+        showMessage($("reviewFormMessage"), "Instagram username може да содржи латинични букви, бројки, точки и долни црти.", "error");
+        $("reviewInstagram").focus();
+        return;
+      }
+      if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+        showMessage($("reviewFormMessage"), "Оценката мора да биде број од 1 до 5.", "error");
+        $("reviewRating").focus();
+        return;
+      }
+      if (!consentToPublish) {
+        showMessage($("reviewFormMessage"), "Потврди согласност за јавно прикажување на рецензијата.", "error");
+        $("reviewConsent").focus();
+        return;
+      }
+
+      button.disabled = true;
+      showMessage($("reviewFormMessage"), "");
+      const review = {
+        display_name: String(formData.get("display_name")).trim(),
+        instagram_username: instagramUsername || null,
+        rating,
+        review_date: String(formData.get("review_date")),
+        review_text_mk: String(formData.get("review_text_mk")).trim(),
+        review_text_en: optionalValue("review_text_en"),
+        review_text_sq: optionalValue("review_text_sq"),
+        product_name_mk: String(formData.get("product_name_mk")).trim(),
+        product_name_en: optionalValue("product_name_en"),
+        product_name_sq: optionalValue("product_name_sq"),
+        product_color_mk: optionalValue("product_color_mk"),
+        product_color_en: optionalValue("product_color_en"),
+        product_color_sq: optionalValue("product_color_sq"),
+        city_mk: optionalValue("city_mk"),
+        city_en: optionalValue("city_en"),
+        city_sq: optionalValue("city_sq"),
+        consent_to_publish: consentToPublish,
+        is_published: isPublished
+      };
+
+      try {
+        const query = editingReviewId
+          ? supabaseClient.from("customer_reviews").update(review).eq("id", editingReviewId)
+          : supabaseClient.from("customer_reviews").insert(review);
+        const { error } = await query;
+        if (error) throw error;
+
+        resetReviewForm();
+        try {
+          await loadReviews();
+          showMessage($("reviewFormMessage"), "Рецензијата е зачувана.", "success");
+        } catch (error) {
+          showMessage($("reviewListMessage"), error.message || String(error), "error");
+          showMessage($("reviewFormMessage"), `Рецензијата е зачувана, но листата не можеше да се освежи: ${error.message || String(error)}`, "error");
+        }
+      } catch (error) {
+        showMessage($("reviewFormMessage"), error.message || String(error), "error");
+      } finally {
+        button.disabled = false;
+      }
     });
 
     $("categoryForm").addEventListener("submit", async event => {
@@ -524,4 +780,5 @@ const $ = id => document.getElementById(id);
       }
     }
 
+    resetReviewForm();
     init();
