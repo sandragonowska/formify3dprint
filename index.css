@@ -18,7 +18,14 @@
 }
 
 html {
-    scroll-behavior: smooth
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px
+}
+
+@media(prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto
+    }
 }
 
 body {
@@ -91,6 +98,17 @@ nav {
 
 nav a:hover {
     color: var(--ink)
+}
+
+.nav-reviews {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px
+}
+
+.nav-reviews span:first-child {
+    color: var(--accent);
+    font-size: 16px
 }
 
 .btn {
@@ -363,6 +381,35 @@ nav a:hover {
     color: var(--accent)
 }
 
+.review-quick-link {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    margin-top: 14px;
+    padding: 8px 12px;
+    border: 1px solid #4b347d;
+    border-radius: 999px;
+    background: #1a0d45;
+    box-shadow: 2px 2px 0 var(--lime);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.25;
+    white-space: nowrap
+}
+
+.review-quick-link span:first-child {
+    color: var(--lime);
+    letter-spacing: 1px
+}
+
+.review-quick-link:hover,
+.review-quick-link:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 3px 3px 0 var(--lime)
+}
+
 .section {
     padding: 52px 0 8px
 }
@@ -418,6 +465,268 @@ h2 {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px
+}
+
+.customer-reviews {
+    padding-bottom: 52px
+}
+
+.customer-reviews-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(22px, 4vw, 44px);
+    border: 1px solid #cfc1ee;
+    border-radius: 26px;
+    background: linear-gradient(135deg, #f0eaff 0%, #fff5fa 58%, #f6edff 100%);
+    box-shadow: 0 24px 60px #130b2a35
+}
+
+.customer-reviews-panel::before {
+    position: absolute;
+    z-index: -1;
+    top: -190px;
+    right: -120px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #d62b7e22, #d62b7e00 70%);
+    content: ""
+}
+
+.customer-reviews-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 0 0 28px
+}
+
+.customer-reviews-heading-copy {
+    max-width: 760px
+}
+
+.customer-reviews-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 7px;
+    color: #a31d68;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.7px;
+    text-transform: uppercase
+}
+
+.customer-reviews-kicker span:first-child {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: #d62b7e;
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 0
+}
+
+.customer-reviews-heading h2 {
+    margin: 0;
+    color: #24104f;
+    font-size: clamp(28px, 3.5vw, 42px);
+    letter-spacing: -.5px
+}
+
+.customer-reviews-heading p {
+    max-width: 680px;
+    margin: 9px 0 0;
+    color: #5d5471;
+    font-size: 16px;
+    line-height: 1.55
+}
+
+.customer-reviews-badge {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 15px;
+    border: 1px solid #1a0d45;
+    border-radius: 999px;
+    background: #1a0d45;
+    box-shadow: 3px 3px 0 #d62b7e;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap
+}
+
+.customer-reviews-badge span {
+    color: var(--lime);
+    font-size: 15px;
+    letter-spacing: 1px
+}
+
+.customer-review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px
+}
+
+.customer-review-status {
+    margin: -10px 0 18px;
+    padding: 10px 12px;
+    border: 1px solid #e8c5d7;
+    border-radius: 10px;
+    background: #fff5fa;
+    color: #75214e;
+    font-size: 13px
+}
+
+.customer-review-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 16px;
+    padding: 22px;
+    border: 1px solid #4b347d;
+    border-radius: var(--r);
+    background: linear-gradient(145deg, #2a1566, #171020);
+    box-shadow: 0 12px 28px #1a0d4520
+}
+
+.customer-review-header {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 10px
+}
+
+.customer-review-avatar {
+    display: grid;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 2px;
+    place-items: center;
+    border-radius: 50%;
+    background: conic-gradient(#feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75)
+}
+
+.customer-review-avatar span {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    border: 2px solid #27145c;
+    border-radius: 50%;
+    background: #27145c;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 900
+}
+
+.customer-review-profile {
+    display: grid;
+    min-width: 0;
+    gap: 2px
+}
+
+.customer-review-profile strong {
+    overflow: hidden;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.customer-review-handle {
+    overflow: hidden;
+    color: #c7bfd4;
+    font-size: 11px;
+    line-height: 1.25;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.customer-review-handle:hover,
+.customer-review-handle:focus-visible {
+    color: var(--lime);
+    text-decoration: underline
+}
+
+.customer-review-date {
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: #c7bfd4;
+    font-size: 10px;
+    white-space: nowrap
+}
+
+.customer-review-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--lime);
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 2px
+}
+
+.customer-review-rating span:last-child {
+    color: #e8e1f5;
+    font-size: 12px;
+    letter-spacing: 0
+}
+
+.customer-review-card blockquote {
+    flex: 1;
+    margin: 0;
+    color: #fff;
+    font-size: 15px;
+    line-height: 1.6
+}
+
+.customer-review-card blockquote p {
+    margin: 0
+}
+
+.customer-review-purchase {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    color: #d8cff5;
+    font-size: 13px;
+    line-height: 1.45
+}
+
+.customer-review-purchase strong {
+    color: #fff
+}
+
+.customer-review-purchase span {
+    padding: 3px 8px;
+    border: 1px solid #ffffff35;
+    border-radius: 999px;
+    color: var(--lime);
+    font-size: 12px
+}
+
+.customer-review-author {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 12px;
+    border-top: 1px solid #ffffff25;
+    color: #d8cff5;
+    font-size: 13px
+}
+
+.customer-review-author span::before {
+    content: "• ";
+    color: var(--lime)
 }
 
 .product {
@@ -856,6 +1165,10 @@ footer {
         display: none
     }
 
+    .review-quick-link {
+        display: inline-flex
+    }
+
     .hero {
         grid-template-columns: 1fr
     }
@@ -876,6 +1189,10 @@ footer {
         grid-template-columns: repeat(2, 1fr)
     }
 
+    .customer-review-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
     .categories {
         grid-template-columns: repeat(2, 1fr)
     }
@@ -884,6 +1201,34 @@ footer {
 @media(max-width:560px) {
     .wrap {
         width: calc(100% - 28px)
+    }
+
+    .customer-reviews {
+        padding-bottom: 120px
+    }
+
+    .customer-review-grid {
+        grid-template-columns: 1fr
+    }
+
+    .customer-reviews-panel {
+        padding: 20px 14px;
+        border-radius: 20px
+    }
+
+    .customer-reviews-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 20px
+    }
+
+    .customer-reviews-badge {
+        padding: 9px 12px
+    }
+
+    .customer-review-card {
+        padding: 18px
     }
 
     .stop {
