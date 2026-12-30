@@ -2,6 +2,16 @@
     padding: 28px 0 8px
 }
 
+.story-studio-nav nav {
+    flex: 1;
+    justify-content: center;
+    gap: clamp(12px, 2vw, 32px)
+}
+
+.story-studio-nav .navright {
+    flex: 0 0 auto
+}
+
 .storybook-banner {
     margin: 0;
     overflow: hidden;
@@ -197,6 +207,15 @@
 
 .storybook-order-form-section {
     padding: 28px 0 8px
+}
+
+.storybook-reviews {
+    padding: 28px 0 8px
+}
+
+.storybook-review-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 1000px
 }
 
 .storybook-order-form {
@@ -574,6 +593,14 @@
 
     .storybook-order-form-section {
         padding-top: 18px
+    }
+
+    .storybook-reviews {
+        padding-top: 18px
+    }
+
+    .storybook-review-grid {
+        grid-template-columns: 1fr
     }
 
     .storybook-order-form {
