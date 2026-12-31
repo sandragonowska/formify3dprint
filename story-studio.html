@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="Персонализирани сликовници со детето како главен лик, македонски аудиокниги и анимации. 3D винил фигури и уникатни персонализирани подароци од Formify 3D." id="metaDesc" name="description"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com; font-src 'self' data: https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta content="Персонализирани сликовници, македонски аудиокниги и анимации. 3D винил фигури и уникатни персонализирани подароци од Formify 3D." id="metaDesc" name="description"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://*.supabase.co https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://www.google.com; frame-src https://www.googletagmanager.com; font-src 'self' data: https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta content="#0c0c11" name="theme-color"/>
 <link href="/favicon.png" rel="icon" type="image/png"/>
 <link rel="canonical" href="https://formify3d.org/story-studio.html"/>
@@ -12,10 +12,10 @@
 <meta property="og:locale" content="mk_MK"/>
 <meta property="og:url" content="https://formify3d.org/story-studio.html"/>
 <meta property="og:title" content="Персонализирани сликовници и анимации | Formify 3D"/>
-<meta property="og:description" content="Персонализирани сликовници со детето како главен лик, македонски аудиокниги и анимации. 3D винил фигури и уникатни персонализирани подароци од Formify 3D."/>
+<meta property="og:description" content="Персонализирани сликовници, македонски аудиокниги и анимации. 3D винил фигури и уникатни персонализирани подароци од Formify 3D."/>
 <meta property="og:image" content="https://formify3d.org/images/storybooks/story-studio-banner.jpeg"/>
 <meta property="og:image:alt" content="Персонализирана сликовница, аудио-нарација, анимација и 3D фигура"/>
-<title>Story Studio — Formify 3D</title>
+<title>Персонализирани сликовници и анимации | Formify 3D</title>
 <link rel="stylesheet" href="index.css"/>
 <link rel="stylesheet" href="story-studio.css"/>
 </head>
@@ -91,8 +91,19 @@
 </div>
 </div></div></section>
 </main>
-<footer><div class="wrap"><div class="footgrid"><div><a class="brand" href="index.html">FORMIFY<b>3D</b></a><p class="footdesc" data-i18n="footerDesc"></p></div></div><div class="copyright" data-i18n="copy"></div></div></footer>
+<footer><div class="wrap"><div class="footgrid"><div><a class="brand" href="index.html">FORMIFY<b>3D</b></a><p class="footdesc" data-i18n="footerDesc"></p></div></div><div class="cookie-footer-links"><a href="cookie-policy.html" data-i18n="consentPolicyLink"></a><a href="#" data-analytics-settings data-i18n="consentFooterSettings"></a></div><div class="copyright" data-i18n="copy"></div></div></footer>
 <div class="toast" id="toast"></div>
+<aside class="analytics-consent" id="analyticsConsent" role="dialog" aria-modal="false" aria-labelledby="analyticsConsentTitle" aria-describedby="analyticsConsentText" hidden>
+<div class="analytics-consent-copy"><h2 id="analyticsConsentTitle" data-i18n="consentTitle"></h2><div id="analyticsConsentText"><p data-i18n="consentIntro"></p><p><span data-i18n="consentChoiceIntro"></span> <a href="cookie-policy.html"><strong data-i18n="consentPolicyLink"></strong></a>.</p></div><p class="analytics-consent-status" id="analyticsConsentStatus" data-i18n="consentError" role="status" hidden></p></div>
+<div class="analytics-consent-actions" id="analyticsConsentActions"><button class="analytics-consent-button analytics-consent-accept" id="analyticsConsentAccept" type="button" data-i18n="consentAccept"></button><button class="analytics-consent-button analytics-consent-reject" id="analyticsConsentReject" type="button" data-i18n="consentReject"></button><button class="analytics-consent-button analytics-consent-open-settings" id="analyticsConsentOpenSettings" type="button" aria-controls="analyticsConsentPreferences" aria-expanded="false" data-i18n="consentSettings"></button></div>
+<section class="analytics-consent-preferences" id="analyticsConsentPreferences" aria-labelledby="analyticsConsentCustomizeTitle" hidden>
+<h3 id="analyticsConsentCustomizeTitle" data-i18n="consentCustomizeTitle"></h3>
+<div class="analytics-consent-category"><div><strong data-i18n="consentNecessary"></strong><p data-i18n="consentNecessaryDescription"></p></div><span class="analytics-consent-always" data-i18n="consentAlwaysActive"></span></div>
+<div class="analytics-consent-category"><div><strong data-i18n="consentAnalytics"></strong><p data-i18n="consentAnalyticsDescription"></p></div><label class="analytics-consent-toggle"><span data-i18n="consentToggle"></span><input id="analyticsConsentToggle" type="checkbox" data-i18n-aria="consentToggleAria"><span class="analytics-consent-switch" aria-hidden="true"></span></label></div>
+<div class="analytics-consent-preference-actions"><button class="analytics-consent-button analytics-consent-reject" id="analyticsConsentCancel" type="button" data-i18n="consentCancel"></button><button class="analytics-consent-button analytics-consent-accept" id="analyticsConsentSave" type="button" data-i18n="consentSave"></button></div>
+</section>
+</aside>
+<button class="analytics-consent-settings" id="analyticsConsentSettings" type="button" data-i18n="consentFooterSettings" hidden></button>
 <script src="products-data.js"></script>
 <script src="index-app.js"></script>
 </body>
