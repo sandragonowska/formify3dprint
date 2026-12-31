@@ -132,7 +132,7 @@ const T = {
     storybookFaqCharacterQ: "Може ли да има уште некој лик покрај детето?",
     storybookFaqCharacterA: "Да. Може да се додаде брат/сестра, милениче или друг карактер со доплата од +500 денари.",
     storybookFaqPagesQ: "Колку страници има сликовницата?",
-    storybookFaqPagesA: "Стандардното издание е 16 страници. Двострана илустрација може да се додаде како посебен додаток.",
+    storybookFaqPagesA: "Стандардното издание е 24 страници. Книгата е со двострани илустрации, а по желба може да се изберат и тврди корици како дополнителна опција",
     storybookFaqTimeQ: "Колку време трае изработката и доставата?",
     storybookFaqTimeA: "Рокот зависи од избраниот пакет и евентуалните додатоци, особено ако има аудио-нарација, видео или винил фигура. Точниот термин се потврдува по приемот на нарачката.",
     storybookFaqPriceQ: "Колку чинат пакетите?",
@@ -693,11 +693,12 @@ let catalogLoading = true;
 let liveCustomerReviews = null;
 /* ===== КОД / CODE ===== */
 const $ = id => document.getElementById(id);
+const isStoryStudioPage = document.body.dataset.page === "story-studio";
 let lang = "mk";
 try {
   lang = localStorage.getItem("f3d_lang") || "mk"
 } catch (e) {}
-if (!LANGS.includes(lang)) {
+if (isStoryStudioPage || !LANGS.includes(lang)) {
   lang = "mk"
 }
 let filterNow = "all",
@@ -1264,7 +1265,6 @@ async function submitStorybookOrder(event) {
 
 function apply() {
   document.documentElement.lang = lang;
-  const isStoryStudioPage = document.body.dataset.page === "story-studio";
   document.title = t(isStoryStudioPage ? "storybookPageTitle" : "title");
   const metaDesc = $("metaDesc");
   if (metaDesc) metaDesc.content = t(isStoryStudioPage ? "storybookPageDesc" : "desc");
