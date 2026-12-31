@@ -6,6 +6,8 @@ const CH = {
 }; // телефонот е во меѓународен формат без +.
 const STORYBOOK_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzTLaeNBS4lX6F6PSmyOjmYc8JGWojNFdC_1h1J4S4ZT87ZUghQudN2PahNOuUV3FIm/exec";
 const STORYBOOK_DRIVE_FOLDER_ID = "1wr7l67BMxepS7j1_vub6O30Q8bng_opo";
+const GTM_CONTAINER_ID = "GTM-P6RP5ZH5";
+const ANALYTICS_CONSENT_KEY = "formify3d-analytics-consent-v1";
 const LANGS = ["mk", "en", "sq"];
 /* ===== ПРЕВОДИ / TRANSLATIONS ===== */
 const T = {
@@ -18,6 +20,25 @@ const T = {
     navHome: "Почетна",
     navStoryStudio: "Story Studio",
     navReviews: "Рецензии",
+    consentTitle: "Вашата приватност ни е важна 🍪",
+    consentIntro: "Formify 3D користи колачиња за да обезбеди правилно функционирање на веб-сајтот, да го подобри вашето корисничко искуство и да разбере како посетителите ја користат нашата страница. Со ваша согласност, користиме аналитички колачиња (Google Analytics) за да ги анализираме посетите и да ги подобриме нашите производи и услуги.",
+    consentChoiceIntro: "Можете да изберете кои колачиња ќе ги дозволите. Повеќе информации ќе најдете во нашата",
+    consentPolicyLink: "Политика за колачиња",
+    consentAccept: "Прифати ги сите",
+    consentReject: "Одбиј ги необавезните",
+    consentSettings: "Поставки",
+    consentFooterSettings: "Поставки за колачиња",
+    consentCustomizeTitle: "Прилагоди ги поставките",
+    consentNecessary: "Неопходни",
+    consentNecessaryDescription: "Потребни за основно функционирање на веб-сајтот.",
+    consentAlwaysActive: "Секогаш активни",
+    consentAnalytics: "Аналитички",
+    consentAnalyticsDescription: "Ни помагаат да разбереме како посетителите го користат сајтот преку Google Analytics.",
+    consentToggle: "Вклучи/исклучи",
+    consentToggleAria: "Вклучи аналитички колачиња",
+    consentSave: "Зачувај ги поставките",
+    consentCancel: "Назад",
+    consentError: "Изборот не можеше да се зачува. Аналитиката останува исклучена додека не успее да се зачува согласноста.",
     reviewQuickLink: "· Види рецензии",
     order: "Нарачај",
     fab: "💬 Нарачај",
@@ -208,6 +229,25 @@ const T = {
     navHome: "Home",
     navStoryStudio: "Story Studio",
     navReviews: "Reviews",
+    consentTitle: "Your privacy matters to us 🍪",
+    consentIntro: "Formify 3D uses cookies to ensure the website works properly, improve your user experience, and understand how visitors use our site. With your consent, we use analytics cookies (Google Analytics) to analyze visits and improve our products and services.",
+    consentChoiceIntro: "You can choose which cookies to allow. Find more information in our",
+    consentPolicyLink: "Cookie Policy",
+    consentAccept: "Accept all",
+    consentReject: "Reject optional",
+    consentSettings: "Settings",
+    consentFooterSettings: "Cookie settings",
+    consentCustomizeTitle: "Customize your settings",
+    consentNecessary: "Necessary",
+    consentNecessaryDescription: "Required for the website's basic functionality.",
+    consentAlwaysActive: "Always active",
+    consentAnalytics: "Analytics",
+    consentAnalyticsDescription: "Help us understand how visitors use the site through Google Analytics.",
+    consentToggle: "Enable/disable",
+    consentToggleAria: "Enable analytics cookies",
+    consentSave: "Save settings",
+    consentCancel: "Back",
+    consentError: "Your choice could not be saved. Analytics remains off until your consent can be saved.",
     reviewQuickLink: "· Read reviews",
     order: "Order",
     fab: "💬 Order",
@@ -398,6 +438,25 @@ const T = {
     navHome: "Kryefaqja",
     navStoryStudio: "Story Studio",
     navReviews: "Vlerësime",
+    consentTitle: "Privatësia jote është e rëndësishme për ne 🍪",
+    consentIntro: "Formify 3D përdor cookies për të siguruar funksionimin e duhur të faqes, për të përmirësuar përvojën tënde dhe për të kuptuar si e përdorin vizitorët faqen tonë. Me pëlqimin tënd, përdorim cookies analitike (Google Analytics) për të analizuar vizitat dhe për të përmirësuar produktet dhe shërbimet tona.",
+    consentChoiceIntro: "Mund të zgjedhësh cilat cookies të lejosh. Më shumë informacion gjen te",
+    consentPolicyLink: "Politika e cookies",
+    consentAccept: "Prano të gjitha",
+    consentReject: "Refuzo opsionalet",
+    consentSettings: "Cilësimet",
+    consentFooterSettings: "Cilësimet e cookies",
+    consentCustomizeTitle: "Personalizo cilësimet",
+    consentNecessary: "Të domosdoshme",
+    consentNecessaryDescription: "Të nevojshme për funksionimin bazë të faqes.",
+    consentAlwaysActive: "Gjithmonë aktive",
+    consentAnalytics: "Analitike",
+    consentAnalyticsDescription: "Na ndihmojnë të kuptojmë si e përdorin vizitorët faqen përmes Google Analytics.",
+    consentToggle: "Aktivizo/çaktivizo",
+    consentToggleAria: "Aktivizo cookies analitike",
+    consentSave: "Ruaj cilësimet",
+    consentCancel: "Kthehu",
+    consentError: "Zgjedhja nuk mund të ruhej. Analitika mbetet e çaktivizuar derisa pëlqimi yt të ruhet.",
     reviewQuickLink: "· Shiko vlerësimet",
     order: "Porosit",
     fab: "💬 Porosit",
@@ -694,11 +753,12 @@ let liveCustomerReviews = null;
 /* ===== КОД / CODE ===== */
 const $ = id => document.getElementById(id);
 const isStoryStudioPage = document.body.dataset.page === "story-studio";
+const isCookiePolicyPage = document.body.dataset.page === "cookie-policy";
 let lang = "mk";
 try {
   lang = localStorage.getItem("f3d_lang") || "mk"
 } catch (e) {}
-if (isStoryStudioPage || !LANGS.includes(lang)) {
+if (isStoryStudioPage || isCookiePolicyPage || !LANGS.includes(lang)) {
   lang = "mk"
 }
 let filterNow = "all",
@@ -1263,15 +1323,156 @@ async function submitStorybookOrder(event) {
   }
 }
 
+function initializeAnalyticsConsent() {
+  const banner = $("analyticsConsent");
+  const settingsButton = $("analyticsConsentSettings");
+  const acceptButton = $("analyticsConsentAccept");
+  const rejectButton = $("analyticsConsentReject");
+  const openSettingsButton = $("analyticsConsentOpenSettings");
+  const actions = $("analyticsConsentActions");
+  const preferences = $("analyticsConsentPreferences");
+  const analyticsToggle = $("analyticsConsentToggle");
+  const savePreferencesButton = $("analyticsConsentSave");
+  const cancelPreferencesButton = $("analyticsConsentCancel");
+  const status = $("analyticsConsentStatus");
+  if (!banner || !settingsButton || !acceptButton || !rejectButton || !openSettingsButton ||
+      !actions || !preferences || !analyticsToggle || !savePreferencesButton ||
+      !cancelPreferencesButton || !status) return;
+
+  let choice = null;
+  try {
+    const savedChoice = window.localStorage.getItem(ANALYTICS_CONSENT_KEY);
+    if (savedChoice === "granted" || savedChoice === "denied") choice = savedChoice;
+  } catch (error) {
+    console.error("Could not read analytics consent preference.", error);
+  }
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag("consent", "default", {
+    analytics_storage: "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied"
+  });
+
+  let gtmScript = null;
+  function updateConsent(analyticsStorage) {
+    window.gtag("consent", "update", {
+      analytics_storage: analyticsStorage,
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied"
+    });
+  }
+
+  function loadTagManager() {
+    if (gtmScript) return;
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    gtmScript = document.createElement("script");
+    gtmScript.async = true;
+    gtmScript.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`;
+    gtmScript.addEventListener("error", () => {
+      gtmScript = null;
+      console.error("Google Tag Manager failed to load after analytics consent.");
+    }, { once: true });
+    document.head.append(gtmScript);
+  }
+
+  function clearAnalyticsCookies() {
+    const cookieDomain = window.location.hostname.split(".").slice(-2).join(".");
+    document.cookie.split(";").forEach(cookie => {
+      const name = cookie.split("=")[0].trim();
+      if (name !== "_ga" && name !== "_gid" && name !== "_gat" &&
+          !name.startsWith("_ga_") && !name.startsWith("_gat_") && !name.startsWith("_gac_")) return;
+      document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`;
+      document.cookie = `${name}=; Max-Age=0; path=/; domain=${cookieDomain}; SameSite=Lax`;
+      document.cookie = `${name}=; Max-Age=0; path=/; domain=.${cookieDomain}; SameSite=Lax`;
+    });
+  }
+
+  function saveChoice(value) {
+    try {
+      window.localStorage.setItem(ANALYTICS_CONSENT_KEY, value);
+      choice = value;
+      return true;
+    } catch (error) {
+      console.error("Could not save analytics consent preference.", error);
+      status.hidden = false;
+      return false;
+    }
+  }
+
+  function showBanner(showPreferences = false, moveFocus = false) {
+    status.hidden = true;
+    banner.hidden = false;
+    settingsButton.hidden = true;
+    actions.hidden = showPreferences;
+    preferences.hidden = !showPreferences;
+    analyticsToggle.checked = choice === "granted";
+    openSettingsButton.setAttribute("aria-expanded", String(showPreferences));
+    if (moveFocus) (showPreferences ? savePreferencesButton : rejectButton).focus();
+  }
+
+  function closeBanner() {
+    status.hidden = true;
+    banner.hidden = true;
+    settingsButton.hidden = false;
+    openSettingsButton.setAttribute("aria-expanded", "false");
+    settingsButton.focus();
+  }
+
+  function commitChoice(value) {
+    if (value === "denied") {
+      updateConsent("denied");
+      clearAnalyticsCookies();
+    }
+    if (!saveChoice(value)) return;
+    if (value === "granted") {
+      updateConsent("granted");
+      loadTagManager();
+    }
+    closeBanner();
+  }
+
+  acceptButton.addEventListener("click", () => commitChoice("granted"));
+  rejectButton.addEventListener("click", () => commitChoice("denied"));
+  savePreferencesButton.addEventListener("click", () => {
+    commitChoice(analyticsToggle.checked ? "granted" : "denied");
+  });
+  openSettingsButton.addEventListener("click", () => showBanner(true, true));
+  cancelPreferencesButton.addEventListener("click", () => showBanner(false, true));
+  settingsButton.addEventListener("click", () => showBanner(true, true));
+  document.querySelectorAll("[data-analytics-settings]").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      showBanner(true, true);
+    });
+  });
+
+  if (choice === "granted") {
+    updateConsent("granted");
+    loadTagManager();
+    settingsButton.hidden = false;
+  } else if (choice === "denied") {
+    clearAnalyticsCookies();
+    settingsButton.hidden = false;
+  } else {
+    showBanner();
+  }
+}
+
 function apply() {
   document.documentElement.lang = lang;
-  document.title = t(isStoryStudioPage ? "storybookPageTitle" : "title");
-  const metaDesc = $("metaDesc");
-  if (metaDesc) metaDesc.content = t(isStoryStudioPage ? "storybookPageDesc" : "desc");
-  const ogTitle = document.querySelector('meta[property="og:title"]');
-  if (ogTitle) ogTitle.content = document.title;
-  const ogDescription = document.querySelector('meta[property="og:description"]');
-  if (ogDescription) ogDescription.content = t(isStoryStudioPage ? "storybookPageDesc" : "desc");
+  if (!isCookiePolicyPage) {
+    document.title = t(isStoryStudioPage ? "storybookPageTitle" : "title");
+    const metaDesc = $("metaDesc");
+    if (metaDesc) metaDesc.content = t(isStoryStudioPage ? "storybookPageDesc" : "desc");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.content = document.title;
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) ogDescription.content = t(isStoryStudioPage ? "storybookPageDesc" : "desc");
+  }
   document.querySelectorAll("[data-i18n]").forEach(e => e.textContent = t(e.dataset.i18n));
   document.querySelectorAll("[data-i18n-ph]").forEach(e => e.placeholder = t(e.dataset.i18nPh));
   document.querySelectorAll("[data-i18n-aria]").forEach(e => {
@@ -1358,7 +1559,8 @@ document.addEventListener("click", event => {
   else if (target.dataset.sendChannel) sendOrder(target.dataset.sendChannel);
 });
 apply();
-initializeStorybookSlideshow();
+initializeAnalyticsConsent();
+if (!isCookiePolicyPage) initializeStorybookSlideshow();
 const storybookOrderForm = $("storybookOrderForm");
 if (storybookOrderForm) {
   storybookOrderForm.addEventListener("input", updateStorybookEstimate);
